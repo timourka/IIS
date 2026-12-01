@@ -1,8 +1,29 @@
 *.vpp.lck
 *.vpp.bak_*
 *.backup.rsf
+/бэкапы диаграм/
 __pycache__/
 /lab5/.venv*/
 /lab5/industrial-robot-sim/
 /lab5/models/
 /lab5/webots/worlds/.*.wbproj
+
+# Webots run artifacts; keep the reports and images already selected for Git.
+/lab5/results/**
+!/lab5/results/*/
+!/lab5/results/baseline/placed_rgb.png
+!/lab5/results/baseline/result.json
+!/lab5/results/baseline/view_[12].png
+!/lab5/results/shifted/placed_rgb.png
+!/lab5/results/shifted/result.json
+!/lab5/results/shifted/view_[12].png
+!/lab5/results/part[0-2]-transfer/result.json
+!/lab5/results/profile-before.json
+!/lab5/results/profile-after.json
+
+# Superseded article exports and the generated diagram contact sheet.
+/lab5/publication/1CamPicker_IMAP2026.doc*
+/lab5/publication/1CamPicker_IMAP2026.pdf
+/lab5/publication/1CamPicker_IMAP2026_rev2.doc*
+/lab5/publication/1CamPicker_IMAP2026_rev2.pdf
+/lab5/publication/VP/montage.png
