@@ -1,0 +1,44 @@
+{
+  "silhouette_planes": {
+    "calls": 2120,
+    "total_ms": 2621.61,
+    "median_ms": 0.968,
+    "p95_ms": 1.664
+  },
+  "dedup": {
+    "calls": 56,
+    "total_ms": 13781.79,
+    "median_ms": 84.895,
+    "p95_ms": 737.649
+  },
+  "halfspace": {
+    "calls": 110,
+    "total_ms": 1201.32,
+    "median_ms": 8.438,
+    "p95_ms": 23.806
+  },
+  "hull_rebuild": {
+    "calls": 55,
+    "total_ms": 16592.61,
+    "median_ms": 128.029,
+    "p95_ms": 837.87
+  },
+  "ik": {
+    "calls": 432,
+    "total_ms": 1652.81,
+    "median_ms": 3.374,
+    "p95_ms": 5.95
+  },
+  "hull_refine": {
+    "calls": 54,
+    "total_ms": 2029.49,
+    "median_ms": 38.197,
+    "p95_ms": 48.691
+  },
+  "regularize": {
+    "calls": 1,
+    "total_ms": 72.63,
+    "median_ms": 72.629,
+    "p95_ms": 72.629
+  }
+}

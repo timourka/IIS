@@ -1,1 +1,8 @@
 *.vpp.lck
+*.vpp.bak_*
+*.backup.rsf
+__pycache__/
+/lab5/.venv*/
+/lab5/industrial-robot-sim/
+/lab5/models/
+/lab5/webots/worlds/.*.wbproj

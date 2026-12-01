@@ -1,0 +1,395 @@
+{
+  "part": "PART2",
+  "initial_m": [
+    0.5000000000079454,
+    -0.1399999999987699,
+    0.7399643919419238
+  ],
+  "target_m": [
+    0.43,
+    -0.22,
+    0.7403
+  ],
+  "final_m": [
+    0.42687990547466376,
+    -0.2246515264208478,
+    0.7399790961499146
+  ],
+  "picker": {
+    "observations": 75,
+    "frames_processed": 459,
+    "descents": 3,
+    "low_angle_deg": 15.242054423944248,
+    "end_views": [
+      {
+        "planned_deg": 55,
+        "measured_deg": 55.00066388097404,
+        "origin_m": [
+          0.6287064571767175,
+          0.046932911775488306,
+          0.8485082863819923
+        ],
+        "tcp_m": [
+          0.5085805203627601,
+          0.09753410405760417,
+          0.8660946061845394
+        ]
+      },
+      {
+        "planned_deg": 175,
+        "measured_deg": 174.9964317540422,
+        "origin_m": [
+          0.29681157949435255,
+          -0.12412257245581555,
+          0.9052618997716563
+        ],
+        "tcp_m": [
+          0.3367063331214925,
+          0.001031873094725494,
+          0.9119531920210255
+        ]
+      },
+      {
+        "planned_deg": -65,
+        "measured_deg": -65.04985507137083,
+        "origin_m": [
+          0.5900941010113467,
+          -0.34239940334173913,
+          0.8685861914579451
+        ],
+        "tcp_m": [
+          0.6568672237902949,
+          -0.24090866028605162,
+          0.918994317274642
+        ]
+      }
+    ],
+    "low_descent": [
+      {
+        "reason": "motion_blocked",
+        "samples": [],
+        "motion_ticks": 0,
+        "final_camera_mm": 165.2618997716563,
+        "min_clearance_mm": 64.00000000000006,
+        "margin_mm": 8.0,
+        "azimuth": 175
+      },
+      {
+        "reason": "unreachable",
+        "samples": [
+          {
+            "tick": 0,
+            "camera_mm": 128.43868713946827,
+            "top_mm": 45.01095547325706,
+            "accepted": true
+          },
+          {
+            "tick": 5,
+            "camera_mm": 127.40134634920786,
+            "top_mm": 45.01095547325706,
+            "accepted": false
+          },
+          {
+            "tick": 7,
+            "camera_mm": 126.89336021288821,
+            "top_mm": 45.01095547325706,
+            "accepted": false
+          },
+          {
+            "tick": 9,
+            "camera_mm": 126.35152266454641,
+            "top_mm": 45.01095547325706,
+            "accepted": true
+          },
+          {
+            "tick": 14,
+            "camera_mm": 124.92466147548886,
+            "top_mm": 45.01095547325706,
+            "accepted": false
+          },
+          {
+            "tick": 16,
+            "camera_mm": 124.34116896448622,
+            "top_mm": 45.00504997635535,
+            "accepted": true
+          },
+          {
+            "tick": 22,
+            "camera_mm": 122.56422591186333,
+            "top_mm": 45.00504997635535,
+            "accepted": false
+          },
+          {
+            "tick": 24,
+            "camera_mm": 121.97625845152382,
+            "top_mm": 44.99599051034675,
+            "accepted": true
+          },
+          {
+            "tick": 29,
+            "camera_mm": 120.48656217727871,
+            "top_mm": 44.99599051034675,
+            "accepted": false
+          },
+          {
+            "tick": 31,
+            "camera_mm": 119.89300882353126,
+            "top_mm": 44.99599051034675,
+            "accepted": true
+          },
+          {
+            "tick": 37,
+            "camera_mm": 118.10229178429299,
+            "top_mm": 44.99599051034675,
+            "accepted": false
+          },
+          {
+            "tick": 39,
+            "camera_mm": 117.5126751697122,
+            "top_mm": 44.99599051034675,
+            "accepted": true
+          },
+          {
+            "tick": 45,
+            "camera_mm": 115.72506365893776,
+            "top_mm": 44.99599051034675,
+            "accepted": false
+          },
+          {
+            "tick": 47,
+            "camera_mm": 115.13658364181323,
+            "top_mm": 44.972395709407806,
+            "accepted": true
+          },
+          {
+            "tick": 54,
+            "camera_mm": 113.06429203627333,
+            "top_mm": 44.972395709407806,
+            "accepted": true
+          },
+          {
+            "tick": 60,
+            "camera_mm": 111.37061086193411,
+            "top_mm": 44.972395709407806,
+            "accepted": false
+          },
+          {
+            "tick": 62,
+            "camera_mm": 110.80359494997882,
+            "top_mm": 44.972395709407806,
+            "accepted": true
+          },
+          {
+            "tick": 69,
+            "camera_mm": 108.76783556579828,
+            "top_mm": 44.875402653721366,
+            "accepted": true
+          },
+          {
+            "tick": 75,
+            "camera_mm": 107.07836723900522,
+            "top_mm": 44.875402653721366,
+            "accepted": false
+          },
+          {
+            "tick": 77,
+            "camera_mm": 106.51385839135719,
+            "top_mm": 44.875402653721366,
+            "accepted": true
+          },
+          {
+            "tick": 83,
+            "camera_mm": 104.76356752738947,
+            "top_mm": 44.875402653721366,
+            "accepted": false
+          },
+          {
+            "tick": 85,
+            "camera_mm": 104.17802648677166,
+            "top_mm": 44.87540265372125,
+            "accepted": true
+          },
+          {
+            "tick": 90,
+            "camera_mm": 102.69497448854837,
+            "top_mm": 44.87540265372125,
+            "accepted": false
+          },
+          {
+            "tick": 92,
+            "camera_mm": 102.09767513477641,
+            "top_mm": 44.87540265372125,
+            "accepted": true
+          },
+          {
+            "tick": 98,
+            "camera_mm": 100.30659550835152,
+            "top_mm": 44.87540265372125,
+            "accepted": false
+          },
+          {
+            "tick": 100,
+            "camera_mm": 99.71953530652122,
+            "top_mm": 44.87540265372114,
+            "accepted": true
+          },
+          {
+            "tick": 106,
+            "camera_mm": 97.93183466937316,
+            "top_mm": 44.87540265372114,
+            "accepted": false
+          },
+          {
+            "tick": 108,
+            "camera_mm": 97.34297750946608,
+            "top_mm": 44.87540265372114,
+            "accepted": true
+          },
+          {
+            "tick": 114,
+            "camera_mm": 95.55657118797455,
+            "top_mm": 44.87540265372114,
+            "accepted": false
+          },
+          {
+            "tick": 116,
+            "camera_mm": 94.96475591080068,
+            "top_mm": 44.716868489145575,
+            "accepted": true
+          },
+          {
+            "tick": 122,
+            "camera_mm": 93.18367918925219,
+            "top_mm": 44.716868489145575,
+            "accepted": false
+          },
+          {
+            "tick": 124,
+            "camera_mm": 92.59236057469965,
+            "top_mm": 44.716868489145575,
+            "accepted": true
+          },
+          {
+            "tick": 130,
+            "camera_mm": 90.81092136072888,
+            "top_mm": 44.716868489145575,
+            "accepted": false
+          },
+          {
+            "tick": 132,
+            "camera_mm": 90.22240099846857,
+            "top_mm": 44.71686848914547,
+            "accepted": true
+          },
+          {
+            "tick": 138,
+            "camera_mm": 88.43759511925953,
+            "top_mm": 44.71686848914547,
+            "accepted": false
+          },
+          {
+            "tick": 140,
+            "camera_mm": 87.84925155522738,
+            "top_mm": 44.716868489145355,
+            "accepted": true
+          },
+          {
+            "tick": 145,
+            "camera_mm": 86.35712053904942,
+            "top_mm": 44.716868489145355,
+            "accepted": false
+          },
+          {
+            "tick": 147,
+            "camera_mm": 85.75962903616707,
+            "top_mm": 44.71686848914524,
+            "accepted": true
+          },
+          {
+            "tick": 153,
+            "camera_mm": 83.96803854052759,
+            "top_mm": 44.71686848914524,
+            "accepted": false
+          },
+          {
+            "tick": 156,
+            "camera_mm": 83.08995118593376,
+            "top_mm": 44.716868489145135,
+            "accepted": true
+          }
+        ],
+        "motion_ticks": 162,
+        "final_camera_mm": 81.61618779396274,
+        "min_clearance_mm": 50.31846318262212,
+        "margin_mm": 8.0,
+        "azimuth": -65
+      }
+    ],
+    "fitted_planes": [],
+    "height_mm": 44.716868489145135,
+    "center_m": [
+      0.503817800935521,
+      -0.13643488161887682,
+      0.7623584342445726
+    ],
+    "status": "released",
+    "grip": [
+      [
+        0.49541256785161397,
+        -0.13550788737879055,
+        0.7593844819188631
+      ],
+      [
+        -0.6157662592649904,
+        0.2697779289986575,
+        0.7403051958320946
+      ]
+    ],
+    "target": [
+      0.43094734449521876,
+      -0.22132831104081624,
+      0.74
+    ],
+    "sim_time_s": 56.096000000000004
+  },
+  "contacts": [],
+  "xy_error_mm": 5.601043464469653,
+  "other_displacement_mm": {
+    "PART0": 0.014711189556315674,
+    "PART1": 0.014756248026714935
+  },
+  "self_collision_audit": {
+    "links": [
+      "UR5e",
+      "shoulder_link",
+      "upper_arm_link",
+      "forearm_link",
+      "wrist_1_link",
+      "wrist_2_link",
+      "wrist_3_link",
+      "tool_adapter",
+      "vacuum"
+    ],
+    "contacts": {}
+  },
+  "passed": true,
+  "reconstruction": {
+    "passed": true,
+    "volume_iou": 0.800481109381633,
+    "xy_error_mm": 0.4715066693369003,
+    "height_error_mm": 0.2449795639637431
+  },
+  "four_views": {
+    "passed": true,
+    "volume_iou": 0.6959774343880304,
+    "xy_error_mm": 0.5139374838750354,
+    "height_error_mm": 0.4767469279844949
+  },
+  "ui_live": {
+    "ticks": 394,
+    "updates": 145,
+    "transfer_updates": 17,
+    "mesh_updates": 67,
+    "max_live_faces": 124
+  }
+}
