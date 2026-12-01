@@ -1,0 +1,573 @@
+{
+  "id": "qreOJEWFYEwAAUYo",
+  "type": "StateDiagram",
+  "name": "Итог. Алгоритм построения 3D-модели",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "M3eOJEWFYEwAAUae",
+      "shapeType": "FinalState2",
+      "modelId": "03eOJEWFYEwAAUad",
+      "modelType": "FinalState2",
+      "name": "",
+      "x": 452,
+      "y": 987,
+      "width": 26,
+      "height": 26
+    },
+    {
+      "shapeId": "PXeOJEWFYEwAAUaW",
+      "shapeType": "State2",
+      "modelId": "XXeOJEWFYEwAAUaV",
+      "modelType": "State2",
+      "name": "Отказ: модель не построена",
+      "x": 5,
+      "y": 705,
+      "width": 246,
+      "height": 50
+    },
+    {
+      "shapeId": "pXeOJEWFYEwAAUaO",
+      "shapeType": "State2",
+      "modelId": "xXeOJEWFYEwAAUaN",
+      "modelType": "State2",
+      "name": "Модель; результат оценки захвата",
+      "x": 310,
+      "y": 894,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "cXeOJEWFYEwAAUaG",
+      "shapeType": "State2",
+      "modelId": "sXeOJEWFYEwAAUaF",
+      "modelType": "State2",
+      "name": "Оценить пятно присоски",
+      "x": 650,
+      "y": 796,
+      "width": 300,
+      "height": 50
+    },
+    {
+      "shapeId": "vneOJEWFYEwAAUZ.",
+      "shapeType": "State2",
+      "modelId": "PneOJEWFYEwAAUZ9",
+      "modelType": "State2",
+      "name": "Уточнить грани и сохранить сетку",
+      "x": 310,
+      "y": 705,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "dneOJEWFYEwAAUZ2",
+      "shapeType": "Choice",
+      "modelId": "dneOJEWFYEwAAUZ1",
+      "modelType": "Choice",
+      "name": "",
+      "x": 450,
+      "y": 629,
+      "width": 30,
+      "height": 30
+    },
+    {
+      "shapeId": "BneOJEWFYEwAAUZu",
+      "shapeType": "State2",
+      "modelId": "BneOJEWFYEwAAUZt",
+      "modelType": "State2",
+      "name": "Выход вверх; завершить проход",
+      "x": 310,
+      "y": 526,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "KneOJEWFYEwAAUZm",
+      "shapeType": "State2",
+      "modelId": "SneOJEWFYEwAAUZl",
+      "modelType": "State2",
+      "name": "Спуск: обновлять высоту по кадрам",
+      "x": 650,
+      "y": 477,
+      "width": 300,
+      "height": 50
+    },
+    {
+      "shapeId": "HHeOJEWFYEwAAUZe",
+      "shapeType": "Choice",
+      "modelId": "HHeOJEWFYEwAAUZd",
+      "modelType": "Choice",
+      "name": "",
+      "x": 450,
+      "y": 408,
+      "width": 30,
+      "height": 30
+    },
+    {
+      "shapeId": "ZHeOJEWFYEwAAUZW",
+      "shapeType": "State2",
+      "modelId": "JHeOJEWFYEwAAUZV",
+      "modelType": "State2",
+      "name": "Проверить контур; уточнить оболочку H",
+      "x": 310,
+      "y": 316,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "0HeOJEWFYEwAAUZO",
+      "shapeType": "State2",
+      "modelId": "kHeOJEWFYEwAAUZN",
+      "modelType": "State2",
+      "name": "Осмотр: от 65° к 20°, 35°, 25°",
+      "x": 310,
+      "y": 230,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "d7eOJEWFYEwAAUZG",
+      "shapeType": "State2",
+      "modelId": "t7eOJEWFYEwAAUZF",
+      "modelType": "State2",
+      "name": "Выбрать три азимута через 120°",
+      "x": 310,
+      "y": 144,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "K7eOJEWFYEwAAUY.",
+      "shapeType": "State2",
+      "modelId": "S7eOJEWFYEwAAUY9",
+      "modelType": "State2",
+      "name": "Начальная маска и луч к столу",
+      "x": 310,
+      "y": 58,
+      "width": 310,
+      "height": 50
+    },
+    {
+      "shapeId": "Y7eOJEWFYEwAAUY4",
+      "shapeType": "InitialPseudoState",
+      "modelId": "Q7eOJEWFYEwAAUYw",
+      "modelType": "InitialPseudoState",
+      "name": "",
+      "x": 453,
+      "y": 12,
+      "width": 24,
+      "height": 24
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "h3eOJEWFYEwAAUam",
+      "shapeType": "Transition2",
+      "modelId": "B3eOJEWFYEwAAUal",
+      "modelType": "Transition2",
+      "name": null,
+      "fromShapeId": "Y7eOJEWFYEwAAUY4",
+      "toShapeId": "K7eOJEWFYEwAAUY.",
+      "points": [
+        [
+          465,
+          34
+        ],
+        [
+          465,
+          57
+        ]
+      ]
+    },
+    {
+      "shapeId": "53eOJEWFYEwAAUaq",
+      "shapeType": "Transition2",
+      "modelId": "Z3eOJEWFYEwAAUap",
+      "modelType": "Transition2",
+      "name": "",
+      "fromShapeId": "K7eOJEWFYEwAAUY.",
+      "toShapeId": "d7eOJEWFYEwAAUZG",
+      "points": [
+        [
+          465,
+          108
+        ],
+        [
+          465,
+          143
+        ]
+      ]
+    },
+    {
+      "shapeId": "13eOJEWFYEwAAUau",
+      "shapeType": "Transition2",
+      "modelId": "13eOJEWFYEwAAUat",
+      "modelType": "Transition2",
+      "name": "",
+      "fromShapeId": "d7eOJEWFYEwAAUZG",
+      "toShapeId": "0HeOJEWFYEwAAUZO",
+      "points": [
+        [
+          465,
+          194
+        ],
+        [
+          465,
+          229
+        ]
+      ]
+    },
+    {
+      "shapeId": "93eOJEWFYEwAAUay",
+      "shapeType": "Transition2",
+      "modelId": "t3eOJEWFYEwAAUax",
+      "modelType": "Transition2",
+      "name": "",
+      "fromShapeId": "0HeOJEWFYEwAAUZO",
+      "toShapeId": "ZHeOJEWFYEwAAUZW",
+      "points": [
+        [
+          465,
+          280
+        ],
+        [
+          465,
+          315
+        ]
+      ]
+    },
+    {
+      "shapeId": "T3eOJEWFYEwAAUa2",
+      "shapeType": "Transition2",
+      "modelId": "T3eOJEWFYEwAAUa1",
+      "modelType": "Transition2",
+      "name": "",
+      "fromShapeId": "ZHeOJEWFYEwAAUZW",
+      "toShapeId": "0HeOJEWFYEwAAUZO",
+      "points": [
+        [
+          309,
+          342
+        ],
+        [
+          285,
+          342
+        ],
+        [
+          285,
+          254
+        ],
+        [
+          309,
+          254
+        ]
+      ]
+    },
+    {
+      "shapeId": "73eOJEWFYEwAAUa6",
+      "shapeType": "Transition2",
+      "modelId": "b3eOJEWFYEwAAUa5",
+      "modelType": "Transition2",
+      "name": "",
+      "fromShapeId": "ZHeOJEWFYEwAAUZW",
+      "toShapeId": "HHeOJEWFYEwAAUZe",
+      "points": [
+        [
+          465,
+          366
+        ],
+        [
+          465,
+          409
+        ]
+      ]
+    },
+    {
+      "shapeId": "X3eOJEWFYEwAAUa.",
+      "shapeType": "Transition2",
+      "modelId": "X3eOJEWFYEwAAUa9",
+      "modelType": "Transition2",
+      "name": "[без спуска]",
+      "fromShapeId": "HHeOJEWFYEwAAUZe",
+      "toShapeId": "BneOJEWFYEwAAUZu",
+      "points": [
+        [
+          465,
+          436
+        ],
+        [
+          465,
+          525
+        ]
+      ]
+    },
+    {
+      "shapeId": "f3eOJEWFYEwAAUbC",
+      "shapeType": "Transition2",
+      "modelId": "v3eOJEWFYEwAAUbB",
+      "modelType": "Transition2",
+      "name": "[проход 2/3, есть H]",
+      "fromShapeId": "HHeOJEWFYEwAAUZe",
+      "toShapeId": "KneOJEWFYEwAAUZm",
+      "points": [
+        [
+          478,
+          423
+        ],
+        [
+          799,
+          423
+        ],
+        [
+          799,
+          476
+        ]
+      ]
+    },
+    {
+      "shapeId": "wPeOJEWFYEwAAUbG",
+      "shapeType": "Transition2",
+      "modelId": "QPeOJEWFYEwAAUbF",
+      "modelType": "Transition2",
+      "name": "условие остановки",
+      "fromShapeId": "KneOJEWFYEwAAUZm",
+      "toShapeId": "BneOJEWFYEwAAUZu",
+      "points": [
+        [
+          799,
+          527
+        ],
+        [
+          799,
+          551
+        ],
+        [
+          620,
+          551
+        ]
+      ]
+    },
+    {
+      "shapeId": "EPeOJEWFYEwAAUbK",
+      "shapeType": "Transition2",
+      "modelId": "4PeOJEWFYEwAAUbJ",
+      "modelType": "Transition2",
+      "name": "[остались проходы]",
+      "fromShapeId": "BneOJEWFYEwAAUZu",
+      "toShapeId": "0HeOJEWFYEwAAUZO",
+      "points": [
+        [
+          613,
+          576
+        ],
+        [
+          976,
+          588
+        ],
+        [
+          976,
+          254
+        ],
+        [
+          620,
+          254
+        ]
+      ]
+    },
+    {
+      "shapeId": "MPeOJEWFYEwAAUbO",
+      "shapeType": "Transition2",
+      "modelId": "0PeOJEWFYEwAAUbN",
+      "modelType": "Transition2",
+      "name": "[все три пройдены]",
+      "fromShapeId": "BneOJEWFYEwAAUZu",
+      "toShapeId": "dneOJEWFYEwAAUZ2",
+      "points": [
+        [
+          465,
+          576
+        ],
+        [
+          465,
+          630
+        ]
+      ]
+    },
+    {
+      "shapeId": "CPeOJEWFYEwAAUbS",
+      "shapeType": "Transition2",
+      "modelId": "cPeOJEWFYEwAAUbR",
+      "modelType": "Transition2",
+      "name": "[критерий выполнен]",
+      "fromShapeId": "dneOJEWFYEwAAUZ2",
+      "toShapeId": "vneOJEWFYEwAAUZ.",
+      "points": [
+        [
+          465,
+          657
+        ],
+        [
+          465,
+          704
+        ]
+      ]
+    },
+    {
+      "shapeId": "JPeOJEWFYEwAAUbW",
+      "shapeType": "Transition2",
+      "modelId": "yPeOJEWFYEwAAUbV",
+      "modelType": "Transition2",
+      "name": "анализ захвата",
+      "fromShapeId": "vneOJEWFYEwAAUZ.",
+      "toShapeId": "cXeOJEWFYEwAAUaG",
+      "points": [
+        [
+          620,
+          730
+        ],
+        [
+          799,
+          730
+        ],
+        [
+          799,
+          795
+        ]
+      ]
+    },
+    {
+      "shapeId": "lPeOJEWFYEwAAUba",
+      "shapeType": "Transition2",
+      "modelId": "FPeOJEWFYEwAAUbZ",
+      "modelType": "Transition2",
+      "name": "площадка или отказ",
+      "fromShapeId": "cXeOJEWFYEwAAUaG",
+      "toShapeId": "pXeOJEWFYEwAAUaO",
+      "points": [
+        [
+          799,
+          846
+        ],
+        [
+          799,
+          919
+        ],
+        [
+          620,
+          919
+        ]
+      ]
+    },
+    {
+      "shapeId": "tPeOJEWFYEwAAUbe",
+      "shapeType": "Transition2",
+      "modelId": "NPeOJEWFYEwAAUbd",
+      "modelType": "Transition2",
+      "name": null,
+      "fromShapeId": "pXeOJEWFYEwAAUaO",
+      "toShapeId": "M3eOJEWFYEwAAUae",
+      "points": [
+        [
+          465,
+          944
+        ],
+        [
+          465,
+          988
+        ]
+      ]
+    },
+    {
+      "shapeId": "jPeOJEWFYEwAAUbi",
+      "shapeType": "Transition2",
+      "modelId": "DPeOJEWFYEwAAUbh",
+      "modelType": "Transition2",
+      "name": "[маска непригодна]",
+      "fromShapeId": "K7eOJEWFYEwAAUY.",
+      "toShapeId": "PXeOJEWFYEwAAUaW",
+      "points": [
+        [
+          309,
+          83
+        ],
+        [
+          43,
+          83
+        ],
+        [
+          43,
+          704
+        ]
+      ]
+    },
+    {
+      "shapeId": "rPeOJEWFYEwAAUbm",
+      "shapeType": "Transition2",
+      "modelId": "rPeOJEWFYEwAAUbl",
+      "modelType": "Transition2",
+      "name": "[нет тройки]",
+      "fromShapeId": "d7eOJEWFYEwAAUZG",
+      "toShapeId": "PXeOJEWFYEwAAUaW",
+      "points": [
+        [
+          309,
+          169
+        ],
+        [
+          125,
+          169
+        ],
+        [
+          125,
+          704
+        ]
+      ]
+    },
+    {
+      "shapeId": "3PeOJEWFYEwAAUbq",
+      "shapeType": "Transition2",
+      "modelId": "XPeOJEWFYEwAAUbp",
+      "modelType": "Transition2",
+      "name": "[мало данных]",
+      "fromShapeId": "dneOJEWFYEwAAUZ2",
+      "toShapeId": "PXeOJEWFYEwAAUaW",
+      "points": [
+        [
+          450,
+          644
+        ],
+        [
+          207,
+          644
+        ],
+        [
+          207,
+          704
+        ]
+      ]
+    },
+    {
+      "shapeId": "AveOJEWFYEwAAUbu",
+      "shapeType": "Transition2",
+      "modelId": "_PeOJEWFYEwAAUbt",
+      "modelType": "Transition2",
+      "name": null,
+      "fromShapeId": "PXeOJEWFYEwAAUaW",
+      "toShapeId": "M3eOJEWFYEwAAUae",
+      "points": [
+        [
+          125,
+          755
+        ],
+        [
+          125,
+          1000
+        ],
+        [
+          453,
+          1000
+        ]
+      ]
+    }
+  ]
+}

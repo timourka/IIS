@@ -1,0 +1,491 @@
+{
+  "id": "ndp0JEWFYEwAAQx3",
+  "type": "InteractionDiagram",
+  "name": "Итог. Последовательность осмотра и переноса",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "Fbp0JEWFYEwAAQ0z",
+      "shapeType": "Activation",
+      "modelId": "2bp0JEWFYEwAAQ0r",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 791,
+      "y": 470,
+      "width": 10,
+      "height": 180,
+      "parentShapeId": "rTp0JEWFYEwAAQyi"
+    },
+    {
+      "shapeId": "mbp0JEWFYEwAAQ0p",
+      "shapeType": "Activation",
+      "modelId": "0bp0JEWFYEwAAQ0h",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 786,
+      "y": 390,
+      "width": 10,
+      "height": 260,
+      "parentShapeId": "rTp0JEWFYEwAAQyi"
+    },
+    {
+      "shapeId": "Ubp0JEWFYEwAAQ0f",
+      "shapeType": "Activation",
+      "modelId": "frp0JEWFYEwAAQ0X",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 781,
+      "y": 270,
+      "width": 10,
+      "height": 380,
+      "parentShapeId": "rTp0JEWFYEwAAQyi"
+    },
+    {
+      "shapeId": "Prp0JEWFYEwAAQ0V",
+      "shapeType": "Activation",
+      "modelId": "9rp0JEWFYEwAAQ0N",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 615,
+      "y": 590,
+      "width": 10,
+      "height": 60,
+      "parentShapeId": "RTp0JEWFYEwAAQya"
+    },
+    {
+      "shapeId": "trp0JEWFYEwAAQ0L",
+      "shapeType": "Activation",
+      "modelId": "Brp0JEWFYEwAAQ0D",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 610,
+      "y": 510,
+      "width": 10,
+      "height": 140,
+      "parentShapeId": "RTp0JEWFYEwAAQya"
+    },
+    {
+      "shapeId": "erp0JEWFYEwAAQ0B",
+      "shapeType": "Activation",
+      "modelId": "8rp0JEWFYEwAAQz5",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 605,
+      "y": 310,
+      "width": 10,
+      "height": 340,
+      "parentShapeId": "RTp0JEWFYEwAAQya"
+    },
+    {
+      "shapeId": "crp0JEWFYEwAAQz3",
+      "shapeType": "Activation",
+      "modelId": "grp0JEWFYEwAAQzv",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 600,
+      "y": 230,
+      "width": 10,
+      "height": 420,
+      "parentShapeId": "RTp0JEWFYEwAAQya"
+    },
+    {
+      "shapeId": "_Lp0JEWFYEwAAQzt",
+      "shapeType": "Activation",
+      "modelId": "zLp0JEWFYEwAAQzl",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 440,
+      "y": 550,
+      "width": 10,
+      "height": 100,
+      "parentShapeId": "MTp0JEWFYEwAAQyS"
+    },
+    {
+      "shapeId": "TLp0JEWFYEwAAQzj",
+      "shapeType": "Activation",
+      "modelId": "ZLp0JEWFYEwAAQzb",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 435,
+      "y": 350,
+      "width": 10,
+      "height": 300,
+      "parentShapeId": "MTp0JEWFYEwAAQyS"
+    },
+    {
+      "shapeId": "JLp0JEWFYEwAAQzZ",
+      "shapeType": "Activation",
+      "modelId": "aLp0JEWFYEwAAQzR",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 430,
+      "y": 190,
+      "width": 10,
+      "height": 460,
+      "parentShapeId": "MTp0JEWFYEwAAQyS"
+    },
+    {
+      "shapeId": "qLp0JEWFYEwAAQzP",
+      "shapeType": "Activation",
+      "modelId": "4Lp0JEWFYEwAAQzH",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 270,
+      "y": 630,
+      "width": 10,
+      "height": 20,
+      "parentShapeId": "bjp0JEWFYEwAAQyK"
+    },
+    {
+      "shapeId": "oLp0JEWFYEwAAQzF",
+      "shapeType": "Activation",
+      "modelId": "Lzp0JEWFYEwAAQy9",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 265,
+      "y": 430,
+      "width": 10,
+      "height": 220,
+      "parentShapeId": "bjp0JEWFYEwAAQyK"
+    },
+    {
+      "shapeId": "zzp0JEWFYEwAAQy7",
+      "shapeType": "Activation",
+      "modelId": "pzp0JEWFYEwAAQyz",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 260,
+      "y": 150,
+      "width": 10,
+      "height": 500,
+      "parentShapeId": "bjp0JEWFYEwAAQyK"
+    },
+    {
+      "shapeId": "Rzp0JEWFYEwAAQyx",
+      "shapeType": "Activation",
+      "modelId": "szp0JEWFYEwAAQyp",
+      "modelType": "Activation",
+      "name": "Activation",
+      "x": 90,
+      "y": 140,
+      "width": 10,
+      "height": 510,
+      "parentShapeId": "Bjp0JEWFYEwAAQyE"
+    },
+    {
+      "shapeId": "rTp0JEWFYEwAAQyi",
+      "shapeType": "InteractionLifeLine",
+      "modelId": "LTp0JEWFYEwAAQyh",
+      "modelType": "InteractionLifeLine",
+      "name": "Обработка кадров",
+      "x": 725,
+      "y": 40,
+      "width": 123,
+      "height": 650
+    },
+    {
+      "shapeId": "RTp0JEWFYEwAAQya",
+      "shapeType": "InteractionLifeLine",
+      "modelId": "hTp0JEWFYEwAAQyZ",
+      "modelType": "InteractionLifeLine",
+      "name": "Webots / Cell",
+      "x": 559,
+      "y": 40,
+      "width": 92,
+      "height": 650
+    },
+    {
+      "shapeId": "MTp0JEWFYEwAAQyS",
+      "shapeType": "InteractionLifeLine",
+      "modelId": "0Tp0JEWFYEwAAQyR",
+      "modelType": "InteractionLifeLine",
+      "name": "Сценарий",
+      "x": 397,
+      "y": 40,
+      "width": 76,
+      "height": 650
+    },
+    {
+      "shapeId": "bjp0JEWFYEwAAQyK",
+      "shapeType": "InteractionLifeLine",
+      "modelId": "rjp0JEWFYEwAAQyJ",
+      "modelType": "InteractionLifeLine",
+      "name": "Panel",
+      "x": 230,
+      "y": 40,
+      "width": 70,
+      "height": 650
+    },
+    {
+      "shapeId": "Bjp0JEWFYEwAAQyE",
+      "shapeType": "InteractionLifeLine",
+      "modelId": ".jp0JEWFYEwAAQyD",
+      "modelType": "InteractionLifeLine",
+      "name": "Оператор",
+      "x": 58,
+      "y": 40,
+      "width": 75,
+      "height": 650
+    },
+    {
+      "shapeId": "3Hp0JEWFYEwAAQ2R",
+      "shapeType": "Frame",
+      "modelId": "nHp0JEWFYEwAAQ2Q",
+      "modelType": "Frame",
+      "name": "Итог. Последовательность осмотра и переноса",
+      "x": 10,
+      "y": 10,
+      "width": 878,
+      "height": 700
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "dbp0JEWFYEwAAQ05",
+      "shapeType": "Message",
+      "modelId": "1bp0JEWFYEwAAQ01",
+      "modelType": "Message",
+      "name": "Выбрать деталь и цель; нажать «Перенести»",
+      "fromShapeId": "Bjp0JEWFYEwAAQyE",
+      "toShapeId": "bjp0JEWFYEwAAQyK",
+      "points": [
+        [
+          96,
+          150
+        ],
+        [
+          265,
+          150
+        ]
+      ]
+    },
+    {
+      "shapeId": "Xbp0JEWFYEwAAQ1A",
+      "shapeType": "Message",
+      "modelId": "Hbp0JEWFYEwAAQ08",
+      "modelType": "Message",
+      "name": "Запустить сценарий в рабочем потоке",
+      "fromShapeId": "bjp0JEWFYEwAAQyK",
+      "toShapeId": "MTp0JEWFYEwAAQyS",
+      "points": [
+        [
+          265,
+          190
+        ],
+        [
+          435,
+          190
+        ]
+      ]
+    },
+    {
+      "shapeId": "g7p0JEWFYEwAAQ1H",
+      "shapeType": "Message",
+      "modelId": "_bp0JEWFYEwAAQ1D",
+      "modelType": "Message",
+      "name": "Получить RGB и позу камеры",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "RTp0JEWFYEwAAQya",
+      "points": [
+        [
+          435,
+          230
+        ],
+        [
+          605,
+          230
+        ]
+      ]
+    },
+    {
+      "shapeId": "E7p0JEWFYEwAAQ1O",
+      "shapeType": "Message",
+      "modelId": "47p0JEWFYEwAAQ1K",
+      "modelType": "Message",
+      "name": "Получить начальную маску MobileSAM",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "rTp0JEWFYEwAAQyi",
+      "points": [
+        [
+          435,
+          270
+        ],
+        [
+          787,
+          270
+        ]
+      ]
+    },
+    {
+      "shapeId": "S7p0JEWFYEwAAQ1V",
+      "shapeType": "Message",
+      "modelId": "87p0JEWFYEwAAQ1R",
+      "modelType": "Message",
+      "name": "Выполнить три прохода; уточнять нижний спуск",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "RTp0JEWFYEwAAQya",
+      "points": [
+        [
+          435,
+          310
+        ],
+        [
+          605,
+          310
+        ]
+      ]
+    },
+    {
+      "shapeId": "W7p0JEWFYEwAAQ1c",
+      "shapeType": "Message",
+      "modelId": "m7p0JEWFYEwAAQ1Y",
+      "modelType": "Message",
+      "name": "Передать свежий кадр и позу",
+      "fromShapeId": "RTp0JEWFYEwAAQya",
+      "toShapeId": "MTp0JEWFYEwAAQyS",
+      "points": [
+        [
+          605,
+          350
+        ],
+        [
+          435,
+          350
+        ]
+      ]
+    },
+    {
+      "shapeId": "Z7p0JEWFYEwAAQ1j",
+      "shapeType": "Message",
+      "modelId": "J7p0JEWFYEwAAQ1f",
+      "modelType": "Message",
+      "name": "Уточнить контур и 3D-оболочку",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "rTp0JEWFYEwAAQyi",
+      "points": [
+        [
+          435,
+          390
+        ],
+        [
+          787,
+          390
+        ]
+      ]
+    },
+    {
+      "shapeId": "L7p0JEWFYEwAAQ1q",
+      "shapeType": "Message",
+      "modelId": "D7p0JEWFYEwAAQ1m",
+      "modelType": "Message",
+      "name": "Обновить кадр и предварительную сетку",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "bjp0JEWFYEwAAQyK",
+      "points": [
+        [
+          435,
+          430
+        ],
+        [
+          265,
+          430
+        ]
+      ]
+    },
+    {
+      "shapeId": "_7p0JEWFYEwAAQ1x",
+      "shapeType": "Message",
+      "modelId": "P7p0JEWFYEwAAQ1t",
+      "modelType": "Message",
+      "name": "Выбрать площадку и нормаль",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "rTp0JEWFYEwAAQyi",
+      "points": [
+        [
+          435,
+          470
+        ],
+        [
+          787,
+          470
+        ]
+      ]
+    },
+    {
+      "shapeId": "UHp0JEWFYEwAAQ14",
+      "shapeType": "Message",
+      "modelId": "kHp0JEWFYEwAAQ10",
+      "modelType": "Message",
+      "name": "Подойти и проверить захват",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "RTp0JEWFYEwAAQya",
+      "points": [
+        [
+          435,
+          510
+        ],
+        [
+          605,
+          510
+        ]
+      ]
+    },
+    {
+      "shapeId": "6Hp0JEWFYEwAAQ1_",
+      "shapeType": "Message",
+      "modelId": "aHp0JEWFYEwAAQ17",
+      "modelType": "Message",
+      "name": "Вернуть сигнал присоски",
+      "fromShapeId": "RTp0JEWFYEwAAQya",
+      "toShapeId": "MTp0JEWFYEwAAQyS",
+      "points": [
+        [
+          605,
+          550
+        ],
+        [
+          435,
+          550
+        ]
+      ]
+    },
+    {
+      "shapeId": "RHp0JEWFYEwAAQ2G",
+      "shapeType": "Message",
+      "modelId": "hHp0JEWFYEwAAQ2C",
+      "modelType": "Message",
+      "name": "[захват подтверждён] Перенести и отпустить",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "RTp0JEWFYEwAAQya",
+      "points": [
+        [
+          435,
+          590
+        ],
+        [
+          605,
+          590
+        ]
+      ]
+    },
+    {
+      "shapeId": "NHp0JEWFYEwAAQ2N",
+      "shapeType": "Message",
+      "modelId": "1Hp0JEWFYEwAAQ2J",
+      "modelType": "Message",
+      "name": "Показать результат или причину отказа",
+      "fromShapeId": "MTp0JEWFYEwAAQyS",
+      "toShapeId": "bjp0JEWFYEwAAQyK",
+      "points": [
+        [
+          435,
+          630
+        ],
+        [
+          265,
+          630
+        ]
+      ]
+    }
+  ]
+}

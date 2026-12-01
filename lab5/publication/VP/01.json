@@ -1,0 +1,286 @@
+{
+  "id": "8pJ0JEWFYEwAAQld",
+  "type": "UseCaseDiagram",
+  "name": "Итог. Варианты использования",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "vDJ0JEWFYEwAAQni",
+      "shapeType": "UseCase",
+      "modelId": "HDJ0JEWFYEwAAQnY",
+      "modelType": "UseCase",
+      "name": "Подтвердить захват",
+      "x": 580,
+      "y": 265,
+      "width": 255,
+      "height": 66,
+      "parentShapeId": "YtJ0JEWFYEwAAQl8"
+    },
+    {
+      "shapeId": "MDJ0JEWFYEwAAQnR",
+      "shapeType": "UseCase",
+      "modelId": "EDJ0JEWFYEwAAQnH",
+      "modelType": "UseCase",
+      "name": "Показать RGB и 3D-модель",
+      "x": 580,
+      "y": 95,
+      "width": 255,
+      "height": 66,
+      "parentShapeId": "YtJ0JEWFYEwAAQl8"
+    },
+    {
+      "shapeId": "V9J0JEWFYEwAAQnA",
+      "shapeType": "UseCase",
+      "modelId": "p9J0JEWFYEwAAQm2",
+      "modelType": "UseCase",
+      "name": "Вернуть в позу осмотра",
+      "x": 235,
+      "y": 520,
+      "width": 255,
+      "height": 66,
+      "parentShapeId": "YtJ0JEWFYEwAAQl8"
+    },
+    {
+      "shapeId": "09J0JEWFYEwAAQmv",
+      "shapeType": "UseCase",
+      "modelId": "Y9J0JEWFYEwAAQml",
+      "modelType": "UseCase",
+      "name": "Переместить робота по XYZ",
+      "x": 235,
+      "y": 390,
+      "width": 255,
+      "height": 66,
+      "parentShapeId": "YtJ0JEWFYEwAAQl8"
+    },
+    {
+      "shapeId": "JdJ0JEWFYEwAAQme",
+      "shapeType": "UseCase",
+      "modelId": ".dJ0JEWFYEwAAQmU",
+      "modelType": "UseCase",
+      "name": "Перенести выбранную деталь",
+      "x": 235,
+      "y": 230,
+      "width": 255,
+      "height": 66,
+      "parentShapeId": "YtJ0JEWFYEwAAQl8"
+    },
+    {
+      "shapeId": "1tJ0JEWFYEwAAQmN",
+      "shapeType": "UseCase",
+      "modelId": "JtJ0JEWFYEwAAQmD",
+      "modelType": "UseCase",
+      "name": "Осмотреть выбранную деталь",
+      "x": 235,
+      "y": 95,
+      "width": 255,
+      "height": 66,
+      "parentShapeId": "YtJ0JEWFYEwAAQl8"
+    },
+    {
+      "shapeId": "YtJ0JEWFYEwAAQl8",
+      "shapeType": "System",
+      "modelId": "YtJ0JEWFYEwAAQl7",
+      "modelType": "System",
+      "name": "1CamPicker",
+      "x": 175,
+      "y": 30,
+      "width": 730,
+      "height": 600
+    },
+    {
+      "shapeId": "VNJ0JEWFYEwAAQl0",
+      "shapeType": "Actor",
+      "modelId": "VJQXD4WFYEwAARNj",
+      "modelType": "Actor",
+      "name": "Webots",
+      "x": 955,
+      "y": 270,
+      "width": 80,
+      "height": 105
+    },
+    {
+      "shapeId": "y1J0JEWFYEwAAQlu",
+      "shapeType": "Actor",
+      "modelId": "xxQXD4WFYEwAARNT",
+      "modelType": "Actor",
+      "name": "Оператор",
+      "x": 35,
+      "y": 270,
+      "width": 80,
+      "height": 105
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "RjJ0JEWFYEwAAQnu",
+      "shapeType": "Association",
+      "modelId": "BjJ0JEWFYEwAAQnp",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "y1J0JEWFYEwAAQlu",
+      "toShapeId": "1tJ0JEWFYEwAAQmN",
+      "points": [
+        [
+          115,
+          270
+        ],
+        [
+          253,
+          145
+        ]
+      ]
+    },
+    {
+      "shapeId": "gTJ0JEWFYEwAAQn2",
+      "shapeType": "Association",
+      "modelId": "_jJ0JEWFYEwAAQnx",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "y1J0JEWFYEwAAQlu",
+      "toShapeId": "JdJ0JEWFYEwAAQme",
+      "points": [
+        [
+          115,
+          284
+        ],
+        [
+          264,
+          284
+        ]
+      ]
+    },
+    {
+      "shapeId": "4TJ0JEWFYEwAAQn.",
+      "shapeType": "Association",
+      "modelId": "YTJ0JEWFYEwAAQn5",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "y1J0JEWFYEwAAQlu",
+      "toShapeId": "09J0JEWFYEwAAQmv",
+      "points": [
+        [
+          115,
+          393
+        ],
+        [
+          309,
+          393
+        ]
+      ]
+    },
+    {
+      "shapeId": "cTJ0JEWFYEwAAQoG",
+      "shapeType": "Association",
+      "modelId": "sTJ0JEWFYEwAAQoB",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "y1J0JEWFYEwAAQlu",
+      "toShapeId": "V9J0JEWFYEwAAQnA",
+      "points": [
+        [
+          115,
+          393
+        ],
+        [
+          251,
+          537
+        ]
+      ]
+    },
+    {
+      "shapeId": "aTJ0JEWFYEwAAQoO",
+      "shapeType": "Association",
+      "modelId": "KTJ0JEWFYEwAAQoJ",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "VNJ0JEWFYEwAAQl0",
+      "toShapeId": "vDJ0JEWFYEwAAQni",
+      "points": [
+        [
+          954,
+          308
+        ],
+        [
+          830,
+          308
+        ]
+      ]
+    },
+    {
+      "shapeId": "WTJ0JEWFYEwAAQoW",
+      "shapeType": "Association",
+      "modelId": "GTJ0JEWFYEwAAQoR",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "VNJ0JEWFYEwAAQl0",
+      "toShapeId": "MDJ0JEWFYEwAAQnR",
+      "points": [
+        [
+          954,
+          269
+        ],
+        [
+          817,
+          145
+        ]
+      ]
+    },
+    {
+      "shapeId": ".TJ0JEWFYEwAAQoa",
+      "shapeType": "Include",
+      "modelId": "eTJ0JEWFYEwAAQoZ",
+      "modelType": "Include",
+      "name": null,
+      "fromShapeId": "JdJ0JEWFYEwAAQme",
+      "toShapeId": "1tJ0JEWFYEwAAQmN",
+      "points": [
+        [
+          362,
+          230
+        ],
+        [
+          362,
+          161
+        ]
+      ]
+    },
+    {
+      "shapeId": "5TJ0JEWFYEwAAQoe",
+      "shapeType": "Include",
+      "modelId": "pTJ0JEWFYEwAAQod",
+      "modelType": "Include",
+      "name": null,
+      "fromShapeId": "JdJ0JEWFYEwAAQme",
+      "toShapeId": "vDJ0JEWFYEwAAQni",
+      "points": [
+        [
+          454,
+          286
+        ],
+        [
+          588,
+          286
+        ]
+      ]
+    },
+    {
+      "shapeId": "tTJ0JEWFYEwAAQoi",
+      "shapeType": "Include",
+      "modelId": "1TJ0JEWFYEwAAQoh",
+      "modelType": "Include",
+      "name": null,
+      "fromShapeId": "1tJ0JEWFYEwAAQmN",
+      "toShapeId": "MDJ0JEWFYEwAAQnR",
+      "points": [
+        [
+          490,
+          128
+        ],
+        [
+          580,
+          128
+        ]
+      ]
+    }
+  ]
+}

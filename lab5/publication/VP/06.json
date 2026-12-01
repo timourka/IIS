@@ -1,0 +1,491 @@
+{
+  "id": "Xxp0JEWFYEwAAQvh",
+  "type": "StateDiagram",
+  "name": "Итог. Состояния – осмотр и перенос",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "NjuKJEWFYEwAASjq",
+      "shapeType": "FinalState2",
+      "modelId": "pjuKJEWFYEwAASji",
+      "modelType": "FinalState2",
+      "name": "",
+      "x": 438,
+      "y": 1168,
+      "width": 28,
+      "height": 28
+    },
+    {
+      "shapeId": "7Vp0JEWFYEwAAQw1",
+      "shapeType": "State2",
+      "modelId": "bVp0JEWFYEwAAQw0",
+      "modelType": "State2",
+      "name": "Остановлено",
+      "x": 556,
+      "y": 984,
+      "width": 216,
+      "height": 64
+    },
+    {
+      "shapeId": "eVp0JEWFYEwAAQwt",
+      "shapeType": "State2",
+      "modelId": "eVp0JEWFYEwAAQws",
+      "modelType": "State2",
+      "name": "Готово",
+      "x": 262,
+      "y": 992,
+      "width": 176,
+      "height": 64
+    },
+    {
+      "shapeId": "sVp0JEWFYEwAAQwl",
+      "shapeType": "State2",
+      "modelId": "MVp0JEWFYEwAAQwk",
+      "modelType": "State2",
+      "name": "Подъём и укладка",
+      "x": 420,
+      "y": 828,
+      "width": 216,
+      "height": 64
+    },
+    {
+      "shapeId": "3lp0JEWFYEwAAQwd",
+      "shapeType": "State2",
+      "modelId": "Xlp0JEWFYEwAAQwc",
+      "modelType": "State2",
+      "name": "Подход и захват",
+      "x": 420,
+      "y": 692,
+      "width": 216,
+      "height": 64
+    },
+    {
+      "shapeId": "Rlp0JEWFYEwAAQwV",
+      "shapeType": "State2",
+      "modelId": "hlp0JEWFYEwAAQwU",
+      "modelType": "State2",
+      "name": "3D-модель готова",
+      "x": 320,
+      "y": 572,
+      "width": 216,
+      "height": 64
+    },
+    {
+      "shapeId": "Clp0JEWFYEwAAQwN",
+      "shapeType": "State2",
+      "modelId": "Clp0JEWFYEwAAQwM",
+      "modelType": "State2",
+      "name": "Нижний спуск",
+      "x": 576,
+      "y": 572,
+      "width": 236,
+      "height": 64
+    },
+    {
+      "shapeId": "3Fp0JEWFYEwAAQwF",
+      "shapeType": "State2",
+      "modelId": "XFp0JEWFYEwAAQwE",
+      "modelType": "State2",
+      "name": "Осмотр с трёх сторон",
+      "x": 420,
+      "y": 426,
+      "width": 236,
+      "height": 64
+    },
+    {
+      "shapeId": "xFp0JEWFYEwAAQv9",
+      "shapeType": "State2",
+      "modelId": "RFp0JEWFYEwAAQv8",
+      "modelType": "State2",
+      "name": "Деталь выбрана",
+      "x": 438,
+      "y": 278,
+      "width": 200,
+      "height": 64
+    },
+    {
+      "shapeId": "z5p0JEWFYEwAAQv1",
+      "shapeType": "State2",
+      "modelId": "N5p0JEWFYEwAAQv0",
+      "modelType": "State2",
+      "name": "Ожидание выбора",
+      "x": 432,
+      "y": 88,
+      "width": 210,
+      "height": 64
+    },
+    {
+      "shapeId": "k5p0JEWFYEwAAQvu",
+      "shapeType": "InitialPseudoState",
+      "modelId": "I5p0JEWFYEwAAQvt",
+      "modelType": "InitialPseudoState",
+      "name": "",
+      "x": 526,
+      "y": 0,
+      "width": 24,
+      "height": 24
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "y1p0JEWFYEwAAQw.",
+      "shapeType": "Transition2",
+      "modelId": "81p0JEWFYEwAAQw9",
+      "modelType": "Transition2",
+      "name": null,
+      "fromShapeId": "k5p0JEWFYEwAAQvu",
+      "toShapeId": "z5p0JEWFYEwAAQv1",
+      "points": [
+        [
+          538,
+          21
+        ],
+        [
+          537,
+          88
+        ]
+      ]
+    },
+    {
+      "shapeId": "O1p0JEWFYEwAAQxC",
+      "shapeType": "Transition2",
+      "modelId": "21p0JEWFYEwAAQxB",
+      "modelType": "Transition2",
+      "name": "Выбор детали",
+      "fromShapeId": "z5p0JEWFYEwAAQv1",
+      "toShapeId": "xFp0JEWFYEwAAQv9",
+      "points": [
+        [
+          537,
+          153
+        ],
+        [
+          538,
+          278
+        ]
+      ]
+    },
+    {
+      "shapeId": "h1p0JEWFYEwAAQxG",
+      "shapeType": "Transition2",
+      "modelId": "B1p0JEWFYEwAAQxF",
+      "modelType": "Transition2",
+      "name": "Запуск",
+      "fromShapeId": "xFp0JEWFYEwAAQv9",
+      "toShapeId": "3Fp0JEWFYEwAAQwF",
+      "points": [
+        [
+          538,
+          343
+        ],
+        [
+          537,
+          426
+        ]
+      ]
+    },
+    {
+      "shapeId": "p1p0JEWFYEwAAQxK",
+      "shapeType": "Transition2",
+      "modelId": "J1p0JEWFYEwAAQxJ",
+      "modelType": "Transition2",
+      "name": "[спуск доступен]",
+      "fromShapeId": "3Fp0JEWFYEwAAQwF",
+      "toShapeId": "Clp0JEWFYEwAAQwN",
+      "points": [
+        [
+          655,
+          492
+        ],
+        [
+          658,
+          573
+        ]
+      ]
+    },
+    {
+      "shapeId": "V1p0JEWFYEwAAQxO",
+      "shapeType": "Transition2",
+      "modelId": "V1p0JEWFYEwAAQxN",
+      "modelType": "Transition2",
+      "name": "следующий ракурс",
+      "fromShapeId": "Clp0JEWFYEwAAQwN",
+      "toShapeId": "3Fp0JEWFYEwAAQwF",
+      "points": [
+        [
+          694,
+          638
+        ],
+        [
+          694,
+          685
+        ],
+        [
+          818,
+          685
+        ],
+        [
+          818,
+          370
+        ],
+        [
+          630,
+          370
+        ],
+        [
+          630,
+          426
+        ]
+      ]
+    },
+    {
+      "shapeId": "j1p0JEWFYEwAAQxS",
+      "shapeType": "Transition2",
+      "modelId": "D1p0JEWFYEwAAQxR",
+      "modelType": "Transition2",
+      "name": "[данных достаточно]",
+      "fromShapeId": "3Fp0JEWFYEwAAQwF",
+      "toShapeId": "Rlp0JEWFYEwAAQwV",
+      "points": [
+        [
+          420,
+          482
+        ],
+        [
+          422,
+          573
+        ]
+      ]
+    },
+    {
+      "shapeId": "71p0JEWFYEwAAQxW",
+      "shapeType": "Transition2",
+      "modelId": "b1p0JEWFYEwAAQxV",
+      "modelType": "Transition2",
+      "name": "[запрошен перенос]",
+      "fromShapeId": "Rlp0JEWFYEwAAQwV",
+      "toShapeId": "3lp0JEWFYEwAAQwd",
+      "points": [
+        [
+          425,
+          638
+        ],
+        [
+          425,
+          694
+        ]
+      ]
+    },
+    {
+      "shapeId": "P1p0JEWFYEwAAQxa",
+      "shapeType": "Transition2",
+      "modelId": "31p0JEWFYEwAAQxZ",
+      "modelType": "Transition2",
+      "name": "[только осмотр]",
+      "fromShapeId": "Rlp0JEWFYEwAAQwV",
+      "toShapeId": "eVp0JEWFYEwAAQwt",
+      "points": [
+        [
+          318,
+          638
+        ],
+        [
+          318,
+          993
+        ]
+      ]
+    },
+    {
+      "shapeId": "gNp0JEWFYEwAAQxe",
+      "shapeType": "Transition2",
+      "modelId": "ANp0JEWFYEwAAQxd",
+      "modelType": "Transition2",
+      "name": "[захват подтверждён]",
+      "fromShapeId": "3lp0JEWFYEwAAQwd",
+      "toShapeId": "sVp0JEWFYEwAAQwl",
+      "points": [
+        [
+          528,
+          758
+        ],
+        [
+          528,
+          828
+        ]
+      ]
+    },
+    {
+      "shapeId": "YNp0JEWFYEwAAQxi",
+      "shapeType": "Transition2",
+      "modelId": "INp0JEWFYEwAAQxh",
+      "modelType": "Transition2",
+      "name": "Отпуск",
+      "fromShapeId": "sVp0JEWFYEwAAQwl",
+      "toShapeId": "eVp0JEWFYEwAAQwt",
+      "points": [
+        [
+          425,
+          891
+        ],
+        [
+          352,
+          937
+        ],
+        [
+          352,
+          992
+        ]
+      ]
+    },
+    {
+      "shapeId": "0Np0JEWFYEwAAQxm",
+      "shapeType": "Transition2",
+      "modelId": "kNp0JEWFYEwAAQxl",
+      "modelType": "Transition2",
+      "name": "[нет захвата]",
+      "fromShapeId": "3lp0JEWFYEwAAQwd",
+      "toShapeId": "7Vp0JEWFYEwAAQw1",
+      "points": [
+        [
+          636,
+          725
+        ],
+        [
+          661,
+          725
+        ],
+        [
+          661,
+          985
+        ]
+      ]
+    },
+    {
+      "shapeId": "CNp0JEWFYEwAAQxq",
+      "shapeType": "Transition2",
+      "modelId": "cNp0JEWFYEwAAQxp",
+      "modelType": "Transition2",
+      "name": "потеря детали / тайм-аут",
+      "fromShapeId": "sVp0JEWFYEwAAQwl",
+      "toShapeId": "7Vp0JEWFYEwAAQw1",
+      "points": [
+        [
+          586,
+          894
+        ],
+        [
+          586,
+          985
+        ]
+      ]
+    },
+    {
+      "shapeId": "qNp0JEWFYEwAAQxu",
+      "shapeType": "Transition2",
+      "modelId": "yNp0JEWFYEwAAQxt",
+      "modelType": "Transition2",
+      "name": "новый выбор",
+      "fromShapeId": "eVp0JEWFYEwAAQwt",
+      "toShapeId": "z5p0JEWFYEwAAQv1",
+      "points": [
+        [
+          352,
+          1057
+        ],
+        [
+          352,
+          1110
+        ],
+        [
+          177,
+          1110
+        ],
+        [
+          177,
+          57
+        ],
+        [
+          472,
+          57
+        ],
+        [
+          472,
+          87
+        ]
+      ]
+    },
+    {
+      "shapeId": "mNp0JEWFYEwAAQxy",
+      "shapeType": "Transition2",
+      "modelId": "GNp0JEWFYEwAAQxx",
+      "modelType": "Transition2",
+      "name": "[мало кадров]",
+      "fromShapeId": "3Fp0JEWFYEwAAQwF",
+      "toShapeId": "7Vp0JEWFYEwAAQw1",
+      "points": [
+        [
+          556,
+          492
+        ],
+        [
+          556,
+          638
+        ],
+        [
+          662,
+          686
+        ],
+        [
+          662,
+          986
+        ]
+      ]
+    },
+    {
+      "shapeId": "sTuKJEWFYEwAASjw",
+      "shapeType": "Transition2",
+      "modelId": "0TuKJEWFYEwAASjv",
+      "modelType": "Transition2",
+      "name": "завершение прогона",
+      "fromShapeId": "eVp0JEWFYEwAAQwt",
+      "toShapeId": "NjuKJEWFYEwAASjq",
+      "points": [
+        [
+          300,
+          1058
+        ],
+        [
+          300,
+          1182
+        ],
+        [
+          439,
+          1182
+        ]
+      ]
+    },
+    {
+      "shapeId": "5TuKJEWFYEwAASj0",
+      "shapeType": "Transition2",
+      "modelId": "xTuKJEWFYEwAASjz",
+      "modelType": "Transition2",
+      "name": "отказ прогона",
+      "fromShapeId": "7Vp0JEWFYEwAAQw1",
+      "toShapeId": "NjuKJEWFYEwAASjq",
+      "points": [
+        [
+          770,
+          1050
+        ],
+        [
+          770,
+          1182
+        ],
+        [
+          465,
+          1182
+        ]
+      ]
+    }
+  ]
+}

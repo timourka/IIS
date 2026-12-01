@@ -1,0 +1,165 @@
+{
+  "id": "AycMJEWFYEwAAQ94",
+  "type": "ERDiagram",
+  "name": "Итог. ER – наблюдения и 3D-данные",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "9qcMJEWFYEwAAQ.m",
+      "shapeType": "DBTable",
+      "modelId": "dqcMJEWFYEwAAQ.l",
+      "modelType": "DBTable",
+      "name": "Треугольная сетка · NPZ / PLY · 1CamPicker",
+      "x": 380,
+      "y": 460,
+      "width": 258,
+      "height": 60
+    },
+    {
+      "shapeId": "mqcMJEWFYEwAAQ.d",
+      "shapeType": "DBTable",
+      "modelId": "6qcMJEWFYEwAAQ.c",
+      "modelType": "DBTable",
+      "name": "Маска детали · 1CamPicker",
+      "x": 765,
+      "y": 310,
+      "width": 211,
+      "height": 42
+    },
+    {
+      "shapeId": "AqcMJEWFYEwAAQ.U",
+      "shapeType": "DBTable",
+      "modelId": "fKcMJEWFYEwAAQ.T",
+      "modelType": "DBTable",
+      "name": "Кадр RGB · 1CamPicker",
+      "x": 765,
+      "y": 25,
+      "width": 222,
+      "height": 42
+    },
+    {
+      "shapeId": "RKcMJEWFYEwAAQ.J",
+      "shapeType": "DBTable",
+      "modelId": ".KcMJEWFYEwAAQ.I",
+      "modelType": "DBTable",
+      "name": "Параметры и поза камеры · 1CamPicker",
+      "x": 30,
+      "y": 25,
+      "width": 235,
+      "height": 78
+    },
+    {
+      "shapeId": "YKcMJEWFYEwAAQ9_",
+      "shapeType": "DBTable",
+      "modelId": "gKcMJEWFYEwAAQ9.",
+      "modelType": "DBTable",
+      "name": "Наблюдение · 1CamPicker",
+      "x": 380,
+      "y": 175,
+      "width": 281,
+      "height": 96
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "EacMJEWFYEwAAQ.v",
+      "shapeType": "DBForeignKey",
+      "modelId": "EacMJEWFYEwAAQ.w",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "YKcMJEWFYEwAAQ9_",
+      "toShapeId": "RKcMJEWFYEwAAQ.J",
+      "points": [
+        [
+          379,
+          243
+        ],
+        [
+          360,
+          243
+        ],
+        [
+          360,
+          82
+        ],
+        [
+          265,
+          82
+        ]
+      ]
+    },
+    {
+      "shapeId": "CacMJEWFYEwAAQ.z",
+      "shapeType": "DBForeignKey",
+      "modelId": "CacMJEWFYEwAAQ.0",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "YKcMJEWFYEwAAQ9_",
+      "toShapeId": "AqcMJEWFYEwAAQ.U",
+      "points": [
+        [
+          661,
+          243
+        ],
+        [
+          727,
+          243
+        ],
+        [
+          727,
+          59
+        ],
+        [
+          765,
+          59
+        ]
+      ]
+    },
+    {
+      "shapeId": "qacMJEWFYEwAAQ.3",
+      "shapeType": "DBForeignKey",
+      "modelId": "qacMJEWFYEwAAQ.4",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "YKcMJEWFYEwAAQ9_",
+      "toShapeId": "mqcMJEWFYEwAAQ.d",
+      "points": [
+        [
+          661,
+          243
+        ],
+        [
+          727,
+          243
+        ],
+        [
+          727,
+          344
+        ],
+        [
+          765,
+          344
+        ]
+      ]
+    },
+    {
+      "shapeId": "macMJEWFYEwAAQ.7",
+      "shapeType": "DBForeignKey",
+      "modelId": "macMJEWFYEwAAQ.8",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "9qcMJEWFYEwAAQ.m",
+      "toShapeId": "YKcMJEWFYEwAAQ9_",
+      "points": [
+        [
+          518,
+          459
+        ],
+        [
+          518,
+          271
+        ]
+      ]
+    }
+  ]
+}

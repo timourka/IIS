@@ -1,0 +1,173 @@
+{
+  "id": "4WcMJEWFYEwAAQ_C",
+  "type": "ERDiagram",
+  "name": "Итог. ER – артефакты прогона",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "12cMJEWFYEwAAQ_m",
+      "shapeType": "DBTable",
+      "modelId": "V2cMJEWFYEwAAQ_l",
+      "modelType": "DBTable",
+      "name": "result.json · только проверка · 1CamPicker",
+      "x": 770,
+      "y": 440,
+      "width": 244,
+      "height": 114
+    },
+    {
+      "shapeId": "J2cMJEWFYEwAAQ_g",
+      "shapeType": "DBTable",
+      "modelId": "x2cMJEWFYEwAAQ_f",
+      "modelType": "DBTable",
+      "name": "shape.ply / scan.npz · 1CamPicker",
+      "x": 25,
+      "y": 440,
+      "width": 215,
+      "height": 60
+    },
+    {
+      "shapeId": "m2cMJEWFYEwAAQ_X",
+      "shapeType": "DBTable",
+      "modelId": "G2cMJEWFYEwAAQ_W",
+      "modelType": "DBTable",
+      "name": "low_descent.json · 1CamPicker",
+      "x": 770,
+      "y": 40,
+      "width": 253,
+      "height": 114
+    },
+    {
+      "shapeId": "s2cMJEWFYEwAAQ_N",
+      "shapeType": "DBTable",
+      "modelId": "M2cMJEWFYEwAAQ_M",
+      "modelType": "DBTable",
+      "name": "picker.json · 1CamPicker",
+      "x": 25,
+      "y": 40,
+      "width": 212,
+      "height": 132
+    },
+    {
+      "shapeId": "Q2cMJEWFYEwAAQ_H",
+      "shapeType": "DBTable",
+      "modelId": "_WcMJEWFYEwAAQ_G",
+      "modelType": "DBTable",
+      "name": "Прогон · папка · 1CamPicker",
+      "x": 380,
+      "y": 195,
+      "width": 292,
+      "height": 60
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "L2cMJEWFYEwAAQ_u",
+      "shapeType": "DBForeignKey",
+      "modelId": "L2cMJEWFYEwAAQ_v",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "Q2cMJEWFYEwAAQ_H",
+      "toShapeId": "s2cMJEWFYEwAAQ_N",
+      "points": [
+        [
+          381,
+          249
+        ],
+        [
+          357,
+          464
+        ],
+        [
+          357,
+          269
+        ],
+        [
+          234,
+          169
+        ]
+      ]
+    },
+    {
+      "shapeId": "H2cMJEWFYEwAAQ_y",
+      "shapeType": "DBForeignKey",
+      "modelId": "H2cMJEWFYEwAAQ_z",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "Q2cMJEWFYEwAAQ_H",
+      "toShapeId": "m2cMJEWFYEwAAQ_X",
+      "points": [
+        [
+          671,
+          250
+        ],
+        [
+          730,
+          464
+        ],
+        [
+          730,
+          309
+        ],
+        [
+          771,
+          149
+        ]
+      ]
+    },
+    {
+      "shapeId": "32cMJEWFYEwAAQ_2",
+      "shapeType": "DBForeignKey",
+      "modelId": "32cMJEWFYEwAAQ_3",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "Q2cMJEWFYEwAAQ_H",
+      "toShapeId": "J2cMJEWFYEwAAQ_g",
+      "points": [
+        [
+          381,
+          249
+        ],
+        [
+          357,
+          464
+        ],
+        [
+          357,
+          757
+        ],
+        [
+          238,
+          496
+        ]
+      ]
+    },
+    {
+      "shapeId": "_2cMJEWFYEwAAQ_6",
+      "shapeType": "DBForeignKey",
+      "modelId": "_2cMJEWFYEwAAQ_7",
+      "modelType": "DBForeignKey",
+      "name": "",
+      "fromShapeId": "Q2cMJEWFYEwAAQ_H",
+      "toShapeId": "12cMJEWFYEwAAQ_m",
+      "points": [
+        [
+          671,
+          250
+        ],
+        [
+          730,
+          464
+        ],
+        [
+          730,
+          837
+        ],
+        [
+          771,
+          548
+        ]
+      ]
+    }
+  ]
+}

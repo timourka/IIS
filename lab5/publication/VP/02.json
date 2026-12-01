@@ -1,0 +1,269 @@
+{
+  "id": "a7J0JEWFYEwAAQon",
+  "type": "ClassDiagram",
+  "name": "Итог. Классы и модули 1CamPicker",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "_Qp0JEWFYEwAAQqA",
+      "shapeType": "Class",
+      "modelId": "fQp0JEWFYEwAAQp_",
+      "modelType": "Class",
+      "name": "surface_grasp",
+      "x": 865,
+      "y": 60,
+      "width": 235,
+      "height": 136
+    },
+    {
+      "shapeId": "aQp0JEWFYEwAAQp2",
+      "shapeType": "Class",
+      "modelId": "qQp0JEWFYEwAAQp1",
+      "modelType": "Class",
+      "name": "Mesh",
+      "x": 865,
+      "y": 400,
+      "width": 235,
+      "height": 136
+    },
+    {
+      "shapeId": "tgp0JEWFYEwAAQpr",
+      "shapeType": "Class",
+      "modelId": "Ngp0JEWFYEwAAQpq",
+      "modelType": "Class",
+      "name": "hull",
+      "x": 465,
+      "y": 400,
+      "width": 235,
+      "height": 159
+    },
+    {
+      "shapeId": "Egp0JEWFYEwAAQpi",
+      "shapeType": "Class",
+      "modelId": "4gp0JEWFYEwAAQph",
+      "modelType": "Class",
+      "name": "ContourTracker",
+      "x": 465,
+      "y": 620,
+      "width": 235,
+      "height": 113
+    },
+    {
+      "shapeId": "hAp0JEWFYEwAAQpZ",
+      "shapeType": "Class",
+      "modelId": "BAp0JEWFYEwAAQpY",
+      "modelType": "Class",
+      "name": "Masker",
+      "x": 55,
+      "y": 620,
+      "width": 235,
+      "height": 113
+    },
+    {
+      "shapeId": "gAp0JEWFYEwAAQpQ",
+      "shapeType": "Class",
+      "modelId": "AAp0JEWFYEwAAQpP",
+      "modelType": "Class",
+      "name": "orbital_scan",
+      "x": 55,
+      "y": 400,
+      "width": 235,
+      "height": 113
+    },
+    {
+      "shapeId": "8_J0JEWFYEwAAQpB",
+      "shapeType": "Class",
+      "modelId": "c_J0JEWFYEwAAQpA",
+      "modelType": "Class",
+      "name": "Cell",
+      "x": 465,
+      "y": 60,
+      "width": 235,
+      "height": 251
+    },
+    {
+      "shapeId": "OPJ0JEWFYEwAAQoz",
+      "shapeType": "Class",
+      "modelId": "aPJ0JEWFYEwAAQoy",
+      "modelType": "Class",
+      "name": "Panel",
+      "x": 55,
+      "y": 60,
+      "width": 235,
+      "height": 274
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "pwp0JEWFYEwAAQqO",
+      "shapeType": "Association",
+      "modelId": "Jwp0JEWFYEwAAQqJ",
+      "modelType": "Association",
+      "name": null,
+      "fromShapeId": "OPJ0JEWFYEwAAQoz",
+      "toShapeId": "8_J0JEWFYEwAAQpB",
+      "points": [
+        [
+          138,
+          189
+        ],
+        [
+          464,
+          189
+        ]
+      ]
+    },
+    {
+      "shapeId": "zwp0JEWFYEwAAQqS",
+      "shapeType": "Dependency",
+      "modelId": "Nwp0JEWFYEwAAQqR",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "OPJ0JEWFYEwAAQoz",
+      "toShapeId": "gAp0JEWFYEwAAQpQ",
+      "points": [
+        [
+          136,
+          217
+        ],
+        [
+          136,
+          399
+        ]
+      ]
+    },
+    {
+      "shapeId": "nwp0JEWFYEwAAQqW",
+      "shapeType": "Dependency",
+      "modelId": "Hwp0JEWFYEwAAQqV",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "gAp0JEWFYEwAAQpQ",
+      "toShapeId": "8_J0JEWFYEwAAQpB",
+      "points": [
+        [
+          291,
+          399
+        ],
+        [
+          464,
+          201
+        ]
+      ]
+    },
+    {
+      "shapeId": "fwp0JEWFYEwAAQqa",
+      "shapeType": "Dependency",
+      "modelId": "Pwp0JEWFYEwAAQqZ",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "gAp0JEWFYEwAAQpQ",
+      "toShapeId": "hAp0JEWFYEwAAQpZ",
+      "points": [
+        [
+          135,
+          441
+        ],
+        [
+          135,
+          619
+        ]
+      ]
+    },
+    {
+      "shapeId": "QIp0JEWFYEwAAQqe",
+      "shapeType": "Dependency",
+      "modelId": "gIp0JEWFYEwAAQqd",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "gAp0JEWFYEwAAQpQ",
+      "toShapeId": "Egp0JEWFYEwAAQpi",
+      "points": [
+        [
+          137,
+          440
+        ],
+        [
+          464,
+          620
+        ]
+      ]
+    },
+    {
+      "shapeId": "4Ip0JEWFYEwAAQqi",
+      "shapeType": "Dependency",
+      "modelId": "YIp0JEWFYEwAAQqh",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "gAp0JEWFYEwAAQpQ",
+      "toShapeId": "tgp0JEWFYEwAAQpr",
+      "points": [
+        [
+          137,
+          440
+        ],
+        [
+          464,
+          440
+        ]
+      ]
+    },
+    {
+      "shapeId": "MIp0JEWFYEwAAQqm",
+      "shapeType": "Dependency",
+      "modelId": "0Ip0JEWFYEwAAQql",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "tgp0JEWFYEwAAQpr",
+      "toShapeId": "aQp0JEWFYEwAAQp2",
+      "points": [
+        [
+          576,
+          456
+        ],
+        [
+          864,
+          456
+        ]
+      ]
+    },
+    {
+      "shapeId": "SIp0JEWFYEwAAQqq",
+      "shapeType": "Dependency",
+      "modelId": "iIp0JEWFYEwAAQqp",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "8_J0JEWFYEwAAQpB",
+      "toShapeId": "_Qp0JEWFYEwAAQqA",
+      "points": [
+        [
+          546,
+          116
+        ],
+        [
+          864,
+          116
+        ]
+      ]
+    },
+    {
+      "shapeId": "6Ip0JEWFYEwAAQqu",
+      "shapeType": "Dependency",
+      "modelId": "aIp0JEWFYEwAAQqt",
+      "modelType": "Dependency",
+      "name": null,
+      "fromShapeId": "_Qp0JEWFYEwAAQqA",
+      "toShapeId": "aQp0JEWFYEwAAQp2",
+      "points": [
+        [
+          945,
+          197
+        ],
+        [
+          945,
+          399
+        ]
+      ]
+    }
+  ]
+}

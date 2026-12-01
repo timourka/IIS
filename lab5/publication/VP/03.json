@@ -1,0 +1,171 @@
+{
+  "id": "LEp0JEWFYEwAAQqz",
+  "type": "ComponentDiagram",
+  "name": "Итог. Компоненты 1CamPicker",
+  "opened": true,
+  "shapes": [
+    {
+      "shapeId": "3cp0JEWFYEwAAQrl",
+      "shapeType": "Component",
+      "modelId": "ncp0JEWFYEwAAQrk",
+      "modelType": "Component",
+      "name": "Проверяющий контроллер",
+      "x": 45,
+      "y": 415,
+      "width": 230,
+      "height": 90
+    },
+    {
+      "shapeId": "Bcp0JEWFYEwAAQrd",
+      "shapeType": "Component",
+      "modelId": ".cp0JEWFYEwAAQrc",
+      "modelType": "Component",
+      "name": "Tkinter / Pillow",
+      "x": 815,
+      "y": 415,
+      "width": 255,
+      "height": 90
+    },
+    {
+      "shapeId": "gcp0JEWFYEwAAQrV",
+      "shapeType": "Component",
+      "modelId": "Acp0JEWFYEwAAQrU",
+      "modelType": "Component",
+      "name": "OpenCV / NumPy / SciPy",
+      "x": 815,
+      "y": 240,
+      "width": 255,
+      "height": 90
+    },
+    {
+      "shapeId": "Rsp0JEWFYEwAAQrN",
+      "shapeType": "Component",
+      "modelId": "Bsp0JEWFYEwAAQrM",
+      "modelType": "Component",
+      "name": "MobileSAM / ONNX Runtime",
+      "x": 815,
+      "y": 55,
+      "width": 255,
+      "height": 90
+    },
+    {
+      "shapeId": "wsp0JEWFYEwAAQrF",
+      "shapeType": "Component",
+      "modelId": "Qsp0JEWFYEwAAQrE",
+      "modelType": "Component",
+      "name": "Webots R2025a",
+      "x": 45,
+      "y": 215,
+      "width": 230,
+      "height": 105
+    },
+    {
+      "shapeId": "CMp0JEWFYEwAAQq_",
+      "shapeType": "Component",
+      "modelId": "CmSUj4WFYEwAAR3B",
+      "modelType": "Component",
+      "name": "1CamPicker",
+      "x": 420,
+      "y": 215,
+      "width": 260,
+      "height": 105
+    }
+  ],
+  "connectors": [
+    {
+      "shapeId": "m8p0JEWFYEwAAQrt",
+      "shapeType": "Dependency",
+      "modelId": "G8p0JEWFYEwAAQrs",
+      "modelType": "Dependency",
+      "name": "RGB, поза, команды",
+      "fromShapeId": "CMp0JEWFYEwAAQq_",
+      "toShapeId": "wsp0JEWFYEwAAQrF",
+      "points": [
+        [
+          419,
+          267
+        ],
+        [
+          276,
+          267
+        ]
+      ]
+    },
+    {
+      "shapeId": "x8p0JEWFYEwAAQrx",
+      "shapeType": "Dependency",
+      "modelId": "h8p0JEWFYEwAAQrw",
+      "modelType": "Dependency",
+      "name": "Начальная маска",
+      "fromShapeId": "CMp0JEWFYEwAAQq_",
+      "toShapeId": "Rsp0JEWFYEwAAQrN",
+      "points": [
+        [
+          681,
+          215
+        ],
+        [
+          814,
+          145
+        ]
+      ]
+    },
+    {
+      "shapeId": "l8p0JEWFYEwAAQr1",
+      "shapeType": "Dependency",
+      "modelId": "58p0JEWFYEwAAQr0",
+      "modelType": "Dependency",
+      "name": "Контуры, оболочка, IK",
+      "fromShapeId": "CMp0JEWFYEwAAQq_",
+      "toShapeId": "gcp0JEWFYEwAAQrV",
+      "points": [
+        [
+          681,
+          279
+        ],
+        [
+          814,
+          279
+        ]
+      ]
+    },
+    {
+      "shapeId": "98p0JEWFYEwAAQr5",
+      "shapeType": "Dependency",
+      "modelId": "t8p0JEWFYEwAAQr4",
+      "modelType": "Dependency",
+      "name": "Кадр, сетка, статус",
+      "fromShapeId": "CMp0JEWFYEwAAQq_",
+      "toShapeId": "Bcp0JEWFYEwAAQrd",
+      "points": [
+        [
+          681,
+          321
+        ],
+        [
+          814,
+          414
+        ]
+      ]
+    },
+    {
+      "shapeId": "L8p0JEWFYEwAAQr9",
+      "shapeType": "Dependency",
+      "modelId": "z8p0JEWFYEwAAQr8",
+      "modelType": "Dependency",
+      "name": "Эталон только для тестов",
+      "fromShapeId": "3cp0JEWFYEwAAQrl",
+      "toShapeId": "wsp0JEWFYEwAAQrF",
+      "points": [
+        [
+          160,
+          414
+        ],
+        [
+          160,
+          321
+        ]
+      ]
+    }
+  ]
+}
