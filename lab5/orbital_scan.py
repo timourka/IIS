@@ -28,12 +28,14 @@ def sample_separated(origin, others):
     return all(np.linalg.norm(np.asarray(origin)-p) >= .023 for p in others)
 
 
-def scan(cell, prompt, table, weights=None, folder=None, progress=None):
+def scan(cell, prompt, table, weights=None, folder=None, progress=None, *, method='silhouettes', record=False):
+    if record and method!='silhouettes':
+        raise ValueError('Для записи сравнения выберите метод «Силуэты»')
     with profile_scan(folder,globals()), ThreadPoolExecutor(max_workers=1) as preview_worker:
-        return _scan(cell,prompt,table,weights,folder,progress,preview_worker)
+        return _scan(cell,prompt,table,weights,folder,progress,preview_worker,method,record)
 
 
-def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
+def _scan(cell, prompt, table, weights, folder, progress, preview_worker, method, record):
     rgb, cam = cell.frame()
     first = Masker(weights).segment(rgb,prompt)
     tracker = ContourTracker(rgb,first)
@@ -46,6 +48,8 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
     center=ray_to_plane(pixel,cam,table+.025)
     bounds=scan_bounds(floor,table)
     observations=[(cam,tracked)]
+    silhouette=method=='silhouettes'
+    images=[rgb.copy()] if record or method!='silhouettes' else None
     origins=[_center(cam)]
     views=[]
     primary=[]
@@ -57,8 +61,9 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
     if folder:
         Image.fromarray(contour_overlay(rgb,tracked)).save(folder/'scan_start.png')
     if progress:
-        live_mesh=(silhouette_preview(observations[0],bounds),True)
-        progress(rgb,tracked,live_mesh[0],'Первый контур · пунктир: глубина ещё не определена',None,True)
+        if silhouette:
+            live_mesh=(silhouette_preview(observations[0],bounds),True)
+        progress(rgb,tracked,live_mesh[0] if live_mesh else None,'Первый кадр осмотра',None,silhouette)
 
     def analyze(rgb, model, aim, previous, positions, baseline, prior=None):
         prediction=project([aim],model)[0]
@@ -68,6 +73,8 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
         origin=_center(model)
         if mask is None or not all(np.linalg.norm(origin-p)>=baseline for p in positions):
             return mask,None
+        if not silhouette:
+            return mask,True
         try:
             if prior is not None:
                 return mask,refine_hull(prior,(model,mask),bounds)
@@ -83,11 +90,14 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
         angle=math.degrees(math.atan2(delta[2],np.linalg.norm(delta[:2])))
         if candidate is not None:
             observations.append((model,mask))
+            if images is not None:
+                images.append(rgb.copy())
             origins.append(origin)
             views.append(float(angle))
-            mesh=candidate
-            if len(observations)>=4:
-                center=(mesh.vertices.max(0)+mesh.vertices.min(0))/2
+            if silhouette:
+                mesh=candidate
+                if len(observations)>=4:
+                    center=(mesh.vertices.max(0)+mesh.vertices.min(0))/2
         if progress:
             # Work on the latest mesh in parallel with the arm, including the
             # return and transition between passes. Never queue stale previews.
@@ -207,7 +217,7 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
                 mask=tracker.find(rgb,uv,gate=55)
                 if mask is not None:
                     primary.append((model,mask))
-            if index>0:
+            if index>0 and silhouette:
                 # The first pass supplies a second azimuth before trusting the height.
                 route=[path[-1]]
                 low=descend(route)
@@ -226,14 +236,34 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
             cell.follow(path[-2::-1]+[start],observe)
         except RuntimeError as exc:
             raise RuntimeError(f'Проход {azimuth}°, нижний ракурс {angles[-1]}°: {exc}') from exc
-    if mesh is None or len(observations)<8 or sum(a<=45 for a in views)<3:
+    if len(observations)<8 or sum(a<=45 for a in views)<3 or (silhouette and mesh is None):
         raise ValueError(f'Мало ракурсов для надёжной модели: {len(observations)}, углы {views}')
-    mesh,planes=regularize_faces(mesh)
+    planes=[]
+    if silhouette:
+        assert mesh is not None
+        mesh,planes=regularize_faces(mesh)
+    diagnostics={}
+    if not silhouette:
+        from rgb_refinement import reconstruct_rgb
+        assert images is not None
+        if progress:
+            progress(images[-1],observations[-1][1],None,'Построение модели по RGB…',None,False)
+        mesh,diagnostics=reconstruct_rgb(images,observations,method)
+        if mesh is None:
+            raise ValueError(f'Недостаточно RGB-соответствий для построения объёма: {diagnostics["supported"]}')
+    assert mesh is not None
+    if record and folder:
+        assert images is not None
+        cams,masks=zip(*observations)
+        np.savez_compressed(folder/'reconstruction_input.npz',rgb=np.stack(images),masks=np.stack(masks),
+                            K=np.stack([c[0] for c in cams]),r=np.stack([c[1] for c in cams]),
+                            t=np.stack([c[2] for c in cams]),vertices=mesh.vertices,faces=mesh.faces)
+
     center=(mesh.vertices.max(0)+mesh.vertices.min(0))/2
     if folder:
         np.savez(folder/'scan.npz',vertices=mesh.vertices,faces=mesh.faces)
         (folder/'low_descent.json').write_text(json.dumps(low_views,indent=2),encoding='utf-8')
-        if len(primary)==3:
+        if silhouette and len(primary)==3:
             try:
                 four=reconstruct_hull([observations[0],*primary],bounds)
             except ValueError:
@@ -245,7 +275,7 @@ def _scan(cell, prompt, table, weights, folder, progress, preview_worker):
             np.savetxt(f,mesh.vertices,fmt='%.6f')
             np.savetxt(f,np.column_stack((np.full(len(mesh.faces),3),mesh.faces)),fmt='%d')
         mesh_preview(mesh).save(folder/'model.png')
-    return mesh, dict(observations=len(observations), frames_processed=frames, descents=len(passes), low_angle_deg=min(views),
+    return mesh, dict(method=method,rgb_reconstruction=diagnostics,observations=len(observations), frames_processed=frames, descents=len(low_views), low_angle_deg=min(views),
                       end_views=end_views, low_descent=low_views, fitted_planes=[(n.tolist(),d) for n,d in planes],
                       height_mm=float((mesh.vertices[:,2].max()-table)*1000),
                       center_m=center.tolist())

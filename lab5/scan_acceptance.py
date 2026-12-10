@@ -3,12 +3,15 @@ import numpy as np
 from scipy.spatial import ConvexHull
 
 
-def compare_scan(vertices, reference):
+def compare_scan(vertices, reference, *, bounds=None):
     estimate = np.asarray(vertices, dtype=float)
     truth = np.asarray(reference, dtype=float)
     a, b = ConvexHull(estimate), ConvexHull(truth)
-    lo = np.minimum(estimate.min(axis=0), truth.min(axis=0))
-    hi = np.maximum(estimate.max(axis=0), truth.max(axis=0))
+    if bounds is None:
+        lo = np.minimum(estimate.min(axis=0), truth.min(axis=0))
+        hi = np.maximum(estimate.max(axis=0), truth.max(axis=0))
+    else:
+        lo, hi = bounds
     axes = [np.arange(x+.001, y, .002) for x, y in zip(lo, hi)]
     grid = np.stack(np.meshgrid(*axes, indexing='ij'), axis=-1).reshape(-1, 3)
 

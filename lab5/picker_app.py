@@ -240,11 +240,13 @@ def scenario(cell, prompt, goal, weights=None, export=None, progress=None):
 
 
 class Panel:
-    def __init__(self, root, cell, weights, export=None):
+    def __init__(self, root, cell, weights, export=None, *, method='silhouettes', record=False):
+        from rgb_refinement import METHODS
         self.root=root
         self.cell=cell
         self.weights=weights
         self.export=export
+        self.record=record
         self.object=None
         self.goal=None
         self.busy=False
@@ -274,6 +276,12 @@ class Panel:
         self.show_mesh(None)
         self.canvas.bind('<Button-1>', self.select)
         actions=ttk.Frame(root); actions.pack(pady=6)
+        options=ttk.Frame(root); options.pack(pady=4)
+        ttk.Label(options,text='Метод осмотра:').pack(side='left',padx=5)
+        self.methods={label:key for key,label in METHODS.items()}
+        self.scan_method=tk.StringVar(value=METHODS[method])
+        ttk.Combobox(options,textvariable=self.scan_method,values=tuple(self.methods),
+                     state='readonly',width=30).pack(side='left')
         ttk.Button(actions,text='Перенести',command=self.run).pack(side='left',padx=5)
         ttk.Button(actions,text='Осмотреть',command=self.inspect).pack(side='left',padx=5)
         ttk.Button(actions,text='Сбросить выбор',command=self.clear).pack(side='left',padx=5)
@@ -402,12 +410,14 @@ class Panel:
     def inspect(self):
         if self.busy or self.object is None: return
         pixel=self.object
+        method=self.methods[self.scan_method.get()]
         self.object=self.goal=None
         def action():
             folder=self.export or Path(__file__).parent/'results'/'operator'
             folder.mkdir(exist_ok=True,parents=True)
             try:
-                result=inspect_object(self.cell,pixel,self.weights,folder,self.publish_scan)
+                result=inspect_object(self.cell,pixel,self.weights,folder,self.publish_scan,
+                                      method=method,record=self.record)
             except Exception as exc:
                 write_result(folder,dict(status='failed',reason=str(exc)))
                 raise
@@ -420,10 +430,10 @@ def write_result(folder,result):
     tmp.write_text(json.dumps(result,indent=2),encoding='utf-8'); tmp.replace(out)
 
 
-def inspect_object(cell,prompt,weights,folder,progress=None):
+def inspect_object(cell,prompt,weights,folder,progress=None,*,method='silhouettes',record=False):
     from orbital_scan import scan
     from surface_grasp import surface_grip
-    mesh, report=scan(cell,prompt,TABLE_Z,weights,folder,progress)
+    mesh, report=scan(cell,prompt,TABLE_Z,weights,folder,progress,method=method,record=record)
     grip=surface_grip(mesh)
     if grip is not None:
         from scan_preview import mesh_preview
@@ -437,12 +447,15 @@ def inspect_object(cell,prompt,weights,folder,progress=None):
 
 
 def main():
+    from rgb_refinement import METHODS
     parser=argparse.ArgumentParser()
     parser.add_argument('--weights',type=Path)
     parser.add_argument('--capture',type=Path)
     parser.add_argument('--verify',type=Path)
     parser.add_argument('--ui-test',action='store_true')
     parser.add_argument('--scan-only',action='store_true')
+    parser.add_argument('--record-reconstruction',action='store_true')
+    parser.add_argument('--method',choices=tuple(METHODS),default='silhouettes')
     parser.add_argument('--prompt',nargs=2,type=int)
     parser.add_argument('--goal',nargs=2,type=int)
     args=parser.parse_args()
@@ -454,7 +467,8 @@ def main():
         try:
             cell.move(HOME)
             if args.scan_only:
-                result=inspect_object(cell,args.prompt,args.weights,args.verify)
+                result=inspect_object(cell,args.prompt,args.weights,args.verify,method=args.method,
+                                      record=args.record_reconstruction)
             else:
                 result=scenario(cell,args.prompt,args.goal,args.weights,args.verify)
         except Exception as exc:
@@ -471,7 +485,7 @@ def main():
         if not args.verify: raise
         write_result(args.verify,dict(status='failed',reason=str(exc)))
         while True: cell.step()
-    root=tk.Tk(); panel=Panel(root,cell,args.weights,args.verify)
+    root=tk.Tk(); panel=Panel(root,cell,args.weights,args.verify,method=args.method,record=args.record_reconstruction)
     if args.ui_test:
         root.update_idletasks()
         panel.preview=cell.pixels()
@@ -496,7 +510,7 @@ def main():
                     panel.executor.shutdown(wait=True,cancel_futures=True)
                     (args.verify/'ui_live.json').write_text(json.dumps(dict(ticks=ticks,updates=updates,
                         transfer_updates=panel.transfer_updates,mesh_updates=panel.live_mesh_updates,
-                        max_live_faces=panel.max_live_faces)))
+                        max_live_faces=panel.max_live_faces,final_mesh=panel.mesh is not None and not panel.mesh_outline)))
             root.after(30,heartbeat)
         root.after_idle(replay)
     root.mainloop()

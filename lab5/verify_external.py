@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 
 from operator_link import BIN, HOME, ROOT, launch_operator
+from rgb_refinement import METHODS
 
 
 def main():
@@ -18,6 +19,8 @@ def main():
     parser.add_argument('--weights',type=Path)
     parser.add_argument('--ui-test',action='store_true',help='Drive the real Tk panel with replayed clicks')
     parser.add_argument('--scan-only',action='store_true',help='Check reconstruction without moving the selected object')
+    parser.add_argument('--record-reconstruction',action='store_true',help='Save matched RGB frames, masks and camera poses for replay')
+    parser.add_argument('--method',choices=tuple(METHODS),default='silhouettes')
     parser.add_argument('--part',choices=('PART0','PART1','PART2'),default='PART0',help='Expected object for the independent verifier')
     args=parser.parse_args()
     webots=BIN/'webots.exe'; world=ROOT/'webots/worlds/pick_place.wbt'
@@ -28,13 +31,21 @@ def main():
     if not args.capture and (args.prompt is None or (not args.scan_only and args.goal is None)):
         parser.error('--prompt U V and, for transfer, --goal U V required')
     phase='scan' if args.scan_only else 'transfer'
-    run=ROOT/'results'/('preview' if args.capture else f'{args.part.lower()}-{phase}')
+    if args.record_reconstruction and (not args.scan_only or args.capture or args.method!='silhouettes'):
+        parser.error('--record-reconstruction requires --scan-only --method silhouettes')
+    if args.method!='silhouettes' and not args.scan_only:
+        parser.error('Experimental methods are for inspection only; add --scan-only')
+    suffix='-rgb' if args.record_reconstruction else ''
+    if args.method!='silhouettes': suffix+=f'-{args.method}'
+    run=ROOT/'results'/('preview' if args.capture else f'{args.part.lower()}-{phase}{suffix}')
     run.mkdir(exist_ok=True,parents=True)
     (run/'self_collision_audit.json').unlink(missing_ok=True)
-    for name in ('preview.png','picker.json','result.json','shape.ply','scan.npz','placed_rgb.png','grip.png','model.png','ui_live.json','four_views.npy','low_descent.json'):
+    for name in ('preview.png','picker.json','result.json','shape.ply','scan.npz','placed_rgb.png','grip.png','model.png','ui_live.json','four_views.npy','low_descent.json','reconstruction_input.npz'):
         (run/name).unlink(missing_ok=True)
     options=['--capture',str(run)] if args.capture else ['--verify',str(run),'--prompt',*map(str,args.prompt)]
     if args.scan_only: options.append('--scan-only')
+    if args.record_reconstruction: options.append('--record-reconstruction')
+    options.extend(['--method',args.method])
     if args.goal is not None: options.extend(['--goal',*map(str,args.goal)])
     if args.weights: options.extend(['--weights',str(args.weights.resolve())])
     if args.ui_test: options.append('--ui-test')
@@ -87,8 +98,11 @@ def main():
         live=run/'ui_live.json'
         data['ui_live']=json.loads(live.read_text()) if live.is_file() else {'ticks':0,'updates':0}
         data['passed'] &= data['ui_live']['updates']>=5
-        data['passed'] &= data['ui_live'].get('mesh_updates',0)>=3
-        data['passed'] &= 0<data['ui_live'].get('max_live_faces',0)<=124
+        if args.method=='silhouettes':
+            data['passed'] &= data['ui_live'].get('mesh_updates',0)>=3
+            data['passed'] &= 0<data['ui_live'].get('max_live_faces',0)<=124
+        else:
+            data['passed'] &= data['ui_live'].get('final_mesh',False)
         if not args.scan_only:
             data['passed'] &= data['ui_live'].get('transfer_updates',0)>=5
     views=data['picker'].get('end_views',[])

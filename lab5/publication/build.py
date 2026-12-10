@@ -1,4 +1,5 @@
 import argparse
+import csv
 from html import escape
 import json
 from pathlib import Path
@@ -77,25 +78,33 @@ def diagrams():
     (HERE/'architecture.html').write_text('''<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1CamPicker: итоговая система</title><style>body{margin:0;background:#020617;color:#f1f5f9;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}section{border:1px solid #334155;border-radius:12px;padding:14px;margin:20px 0;overflow:auto}svg{display:block;width:100%;min-width:720px;font-family:Arial,sans-serif}p,a{color:#cbd5e1}</style><main><h1>1CamPicker: итоговая система</h1><p>Одна камера на запястье UR5e; внешний Python-контроллер; симуляция и независимая проверка в Webots.</p>'''+cards+'<p>Схемы отражают реализованный цикл. Полного планировщика самостолкновений и подтверждения работы на физическом манипуляторе нет.</p></main>',encoding='utf-8')
 
 
-def article(output, template):
+def article(output, template, source=HERE/'article.md'):
     d=Document(template)
+    manuscript=source.read_text(encoding='utf-8').strip()
+    blocks=manuscript.split('\n\n')
+    authors=next((block.removeprefix('@authors ') for block in blocks if block.startswith('@authors ')),'')
     body=d._element.body
     for element in list(body):
         if not element.tag.endswith('}sectPr'): body.remove(element)
-    d.core_properties.title=(HERE/'article.md').read_text(encoding='utf-8').splitlines()[0].removeprefix('# ')
-    d.core_properties.author=''
+    d.core_properties.title=manuscript.splitlines()[0].removeprefix('# ')
+    d.core_properties.author=authors
     d.add_paragraph('УДК 004.93 + 621.865.8','_УДК')
     def number(value, digits):return f'{value:.{digits}f}'.replace('.',',')
-    records=[]
-    for i,title in enumerate(('Куб','Цилиндр','Тетраэдр')):
-        r=json.loads((LAB/f'results/part{i}-transfer/result.json').read_text(encoding='utf-8'))
-        assert r['passed'] and r['picker']['status']=='released' and r['part']==f'PART{i}'
-        a=r['reconstruction']; records.append([title,number(100*a['volume_iou'],1),number(a['xy_error_mm'],2),number(a['height_error_mm'],2),number(r['xy_error_mm'],2)])
-    for block in (HERE/'article.md').read_text(encoding='utf-8').strip().split('\n\n'):
+    def add_table(caption, widths, header, records):
+        p=d.add_paragraph(caption,'_ЗаголТабл'); p.paragraph_format.keep_with_next=True
+        table=d.add_table(rows=0,cols=len(widths)); table.autofit=False
+        for col,width in zip(table.columns,widths):col.width=Mm(width)
+        for i,row in enumerate([header,*records]):
+            for cell,width,text in zip(table.add_row().cells,widths,row):
+                cell.width=Mm(width); p=cell.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+                p.paragraph_format.space_before=Pt(2); p.paragraph_format.space_after=Pt(2); p.paragraph_format.keep_with_next=i<len(records)
+                run=p.add_run(text); run.font.name='Times New Roman'; run.font.size=Pt(8); run.bold=i==0
+    for block in blocks:
         if block.startswith('# '):
-            d.add_paragraph(block[2:],'_Название'); d.add_paragraph('[И. О. Фамилия автора]','_Автор')
+            d.add_paragraph(block[2:],'_Название'); d.add_paragraph(authors or '[И. О. Фамилия автора]','_Автор')
             p=d.add_paragraph('[Организация, город; электронная почта]','_Автор')
             p.runs[0].font.size=Pt(9)
+        elif block.startswith('@authors '):continue
         elif block.startswith('@abstract '):d.add_paragraph(block[10:],'_Аннот')
         elif block.startswith('## '):d.add_paragraph(block[3:],'_Подзаголовок')
         elif block.startswith('@image '):
@@ -106,15 +115,46 @@ def article(output, template):
             p.add_run().add_picture(str(HERE/img),width=Mm(min(113,140*ratio)))
             d.add_paragraph(caption,'_ПодрисПодпись')
         elif block=='@table':
-            p=d.add_paragraph('Таблица 1. Результаты контрольных переносов','_ЗаголТабл'); p.paragraph_format.keep_with_next=True
-            table=d.add_table(rows=0,cols=5); table.autofit=False
-            widths=[24,17,24,23,25]
-            for col,width in zip(table.columns,widths):col.width=Mm(width)
-            for i,row in enumerate([['Деталь','IoU, %','Ошибка XY модели, мм','Ошибка высоты, мм','Ошибка укладки, мм'],*records]):
-                for cell,width,text in zip(table.add_row().cells,widths,row):
-                    cell.width=Mm(width); p=cell.paragraphs[0]; p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                    p.paragraph_format.space_before=Pt(2); p.paragraph_format.space_after=Pt(2); p.paragraph_format.keep_with_next=i<len(records)
-                    run=p.add_run(text); run.font.name='Times New Roman'; run.font.size=Pt(8); run.bold=i==0
+            records=[]
+            for i,title in enumerate(('Куб','Цилиндр','Тетраэдр')):
+                r=json.loads((LAB/f'results/part{i}-transfer/result.json').read_text(encoding='utf-8'))
+                assert r['passed'] and r['picker']['status']=='released' and r['part']==f'PART{i}'
+                a=r['reconstruction']; records.append([title,number(100*a['volume_iou'],1),number(a['xy_error_mm'],2),number(a['height_error_mm'],2),number(r['xy_error_mm'],2)])
+            add_table('Таблица 1. Результаты контрольных переносов',[24,17,24,23,25],
+                      ['Деталь','IoU, %','Ошибка XY модели, мм','Ошибка высоты, мм','Ошибка укладки, мм'],records)
+        elif block in ('@comparison','@comparison_current'):
+            current=block=='@comparison_current'
+            data_file='reconstruction_comparison_rev6.csv' if current else 'reconstruction_comparison.csv'
+            with (HERE/data_file).open(encoding='utf-8',newline='') as stream:
+                measures=list(csv.DictReader(stream))
+            methods=('silhouettes','edges','regions')
+            lookup={(r['part'],r['method']):r for r in measures}
+            if len(measures)!=9 or set(lookup)!={(f'PART{i}',m) for i in range(3) for m in methods}:
+                raise ValueError('Expected exactly one comparison measurement for each part and method')
+            records=[]
+            for i,title in enumerate(('Куб','Цилиндр','Тетраэдр')):
+                entries=[lookup[f'PART{i}',m] for m in methods]
+                if len({r['frames'] for r in entries})!=1:
+                    raise ValueError(f'Frame counts disagree for PART{i}')
+                records.append([title,entries[0]['frames'],*(number(100*float(r['volume_iou']),2)
+                                if r['status']=='built' else 'Нет модели' for r in entries)])
+            add_table(f'Таблица {2 if current else 1}. Объёмный IoU с эталоном, %',[24,19,21,17,32],
+                      ['Деталь','Кадры','Силуэты','Рёбра','Трекинг областей'],records)
+        elif block=='@rgb_accuracy':
+            with (HERE/'rgb_accuracy_comparison.csv').open(encoding='utf-8',newline='') as stream:
+                measures=list(csv.DictReader(stream))
+            variants=[(method,version) for method in ('edges','regions') for version in ('before','after')]
+            lookup={(r['part'],r['method'],r['version']):r for r in measures}
+            if len(measures)!=12 or set(lookup)!={(f'PART{i}',*variant) for i in range(3) for variant in variants}:
+                raise ValueError('Expected before and after results for each object and RGB method')
+            records=[]
+            for i,title in enumerate(('Куб','Цилиндр','Тетраэдр')):
+                entries=[lookup[f'PART{i}',*variant] for variant in variants]
+                if len({r['frames'] for r in entries})!=1:
+                    raise ValueError(f'Frame counts disagree for PART{i}')
+                records.append([title,*(number(100*float(r['volume_iou']),2) for r in entries)])
+            add_table('Таблица 2. Объёмный IoU до и после изменений, %',[25,20,20,24,24],
+                      ['Деталь','Рёбра до','Рёбра после','Области до','Области после'],records)
         elif block.startswith('['):d.add_paragraph(block.split('] ',1)[1],'_СписЛитер')
         else:d.add_paragraph(block,'_Текст')
     d.save(output)
@@ -124,8 +164,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Build the 1CamPicker conference article.')
     parser.add_argument('--template', type=Path, required=True, help='Conference template converted to DOCX')
     parser.add_argument('--output', type=Path, required=True, help='Output DOCX path')
+    parser.add_argument('--source', type=Path, default=HERE/'article.md', help='Article manuscript')
     parser.add_argument('--diagrams', action='store_true', help='Also regenerate the architecture diagrams')
     args=parser.parse_args()
     if args.diagrams:
         diagrams()
-    article(args.output, args.template)
+    article(args.output, args.template, args.source)
