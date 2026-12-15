@@ -107,6 +107,10 @@ def article(output, template, source=HERE/'article.md'):
         elif block.startswith('@authors '):continue
         elif block.startswith('@abstract '):d.add_paragraph(block[10:],'_Аннот')
         elif block.startswith('## '):d.add_paragraph(block[3:],'_Подзаголовок')
+        elif block.startswith('@formula '):
+            p=d.add_paragraph(style='_Формула')
+            p.paragraph_format.keep_with_next=True
+            p.add_run(block.removeprefix('@formula ')).font.name='Cambria Math'
         elif block.startswith('@image '):
             _,img,caption=block.split(' ',2)
             p=d.add_paragraph(style='_Рис'); p.paragraph_format.keep_with_next=True
