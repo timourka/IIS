@@ -106,6 +106,9 @@ def article(output, template, source=HERE/'article.md'):
             p.runs[0].font.size=Pt(9)
         elif block.startswith('@authors '):continue
         elif block.startswith('@abstract '):d.add_paragraph(block[10:],'_Аннот')
+        elif block.startswith('##! '):
+            p=d.add_paragraph(block[4:],'_Подзаголовок')
+            p.paragraph_format.page_break_before=True
         elif block.startswith('## '):d.add_paragraph(block[3:],'_Подзаголовок')
         elif block.startswith('@formula '):
             p=d.add_paragraph(style='_Формула')
